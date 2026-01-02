@@ -1,0 +1,644 @@
+.discover-bundle-section {
+    position: relative;
+    padding: 72px 0 40px;
+    margin-top: -70px;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.discover-bundle-section .shape {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%);
+    z-index: -1;
+}
+
+@media only screen and (max-width: 767px) {
+    .discover-bundle-section .shape {
+        left: auto;
+        right: -25%;
+        transform: translate(0);
+    }
+}
+
+/* .discover-bundle-section::before{
+    content: '';
+    position: absolute;
+    background-image: url(bg-icon.png);
+    background-position: center;
+    background-size: auto;
+    background-repeat: no-repeat;
+    height: 100%;
+    width: 100%;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+} */
+
+.shape-bundle {
+    margin-bottom: 49px;
+    text-align: center;
+}
+
+.discover-bundle__container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.discover-bundle__flex-column {
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    gap: 40px 0;
+}
+
+.column-one {
+    -webkit-box-flex: 0;
+    -ms-flex: 0 0 25%;
+    flex: 0 0 25%;
+    max-width: 25%;
+}
+
+.column-two {
+    -webkit-box-flex: 0;
+    -ms-flex: 0 0 50%;
+    flex: 0 0 50%;
+    max-width: 50%;
+}
+
+.discover-bundle__header {
+    text-align: center;
+    color: #000;
+    text-align: center;
+    font-family: Neue Montreal;
+    font-size: 19.83px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin-bottom: 49px;
+}
+
+.discover-bundle__header p {
+    margin-bottom: 0;
+}
+
+.discover-bundle__heading {
+    color: #2F2F2F;
+    text-align: center;
+    font-family: Neue Montreal;
+    font-size: 34.047px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin: 0 0 14px;
+}
+
+.discover-bundle__heading em {
+    color: #49BFCD;
+    font-family: Neue Montreal;
+    font-size: 34.047px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.bundle-blox img {
+    max-width: 100%;
+    height: auto;
+}
+
+.bundle-blox {
+    position: relative;
+    display: flex;
+    align-items: end;
+    gap: 10px;
+}
+
+.infor-box__header {
+    border-radius: 11.605px 11.605px 0px 0px;
+    border: 1.547px dashed #49BFCD;
+    background: #49BFCD;
+    padding: 18px 18px 18px 16px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.infor-box__count {
+    color: #2F2F2F;
+    text-align: center;
+    font-family: Neue Montreal;
+    font-size: 26.921px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 124%;
+    /* 33.382px */
+    border-radius: 4.017px;
+    border: 1.79px solid #49BFCD;
+    background: #F9F287;
+    width: 37.001px;
+    height: 37.001px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.infor-box__heading {
+    color: #FFF;
+    font-family: Neue Montreal;
+    font-size: 18.786px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 108%;
+    /* 20.289px */
+    text-transform: uppercase;
+    flex: 1;
+}
+
+.infor-box__heading span {
+    color: rgba(255, 255, 255, 0.80);
+}
+
+.infor-box__content {
+    border-radius: 0px 0px 11.38px 11.38px;
+    border: 2.276px solid #49BFCD;
+    padding: 11px 8px 20px 15px;
+    background-color: #fff;
+}
+
+.infor-box__content {
+    color: #000;
+    font-family: Neue Montreal;
+    font-size: 12.138px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 124%;
+    /* 15.052px */
+
+}
+
+.infor-box__content p {
+    margin: 0;
+}
+
+.infor-box__content ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.infor-box__content li {
+    position: relative;
+    padding-left: 20px;
+    margin-top: 8px;
+    color: #000;
+    font-family: Neue Montreal;
+    font-size: 12.058px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 124%;
+    /* 14.952px */
+}
+
+.infor-box__content li::before {
+    content: '';
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: auto;
+    width: 20px;
+    height: 20px;
+    display: block;
+    position: absolute;
+    left: -3px;
+    top: -2px;
+}
+
+.bundle-blox__info-box {
+    max-width: 207px;
+    margin: 0 0 0 auto;
+}
+
+.bundle-blox__img-wrap {
+    position: absolute;
+    max-width: 108px;
+    left: 0;
+    bottom: -20px;
+}
+
+.free-gift-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8.793px 8.793px 0px 0px;
+    height: 44.537px;
+}
+
+.free-gift-text h3 {
+    color: #2F2F2F;
+    text-align: center;
+    font-family: Neue Montreal;
+    font-size: 28.753px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 124%;
+    /* 35.654px */
+
+    text-align: center;
+    margin: 0;
+}
+
+.bundle-blox__free {
+    position: relative;
+    display: flex;
+    gap: 10px;
+    border-radius: 0px 0px 8.793px 11.304px;
+    border: 2.261px solid #49BFCD;
+    background: #FFF;
+    overflow: hidden;
+    align-items: center;
+}
+
+.free-gift-text+.infor-box__header {
+    text-align: center;
+    border-radius: 0;
+}
+
+.free-blox__info-box .infor-box__content {
+    border-radius: 0;
+    border: 0;
+}
+
+.free-blox__img-wrap {
+    padding: 32px 33px 23px 49px;
+}
+
+.free-blox__img-wrap img {
+    max-width: 196px;
+}
+
+.bundle-button-wrap {
+    text-align: center;
+    margin-top: 40px;
+}
+
+
+.bundle__btn {
+    border-radius: 24.168px;
+    border: 1px solid #000;
+    background: #F9F287;
+    display: flex;
+    max-width: 293px;
+    width: 100%;
+    padding: 12.084px 69px;
+    justify-content: center;
+    align-items: center;
+    gap: 15.105px;
+    margin-bottom: 10px;
+    color: #0F2336;
+    text-align: center;
+    font-family: Montserrat;
+    font-size: 15.21px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    text-transform: uppercase;
+    margin: 0 auto;
+    text-decoration: none;
+}
+
+.shipping-text {
+    margin-top: 10px;
+}
+
+.shipping-text p {
+    margin: 0;
+    color: #000;
+    font-family: Neue Montreal;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.column-two .infor-box__heading {
+    font-size: 32px;
+}
+
+.discover-bundle__mobile-img {
+    display: none;
+}
+
+@media screen and (min-width: 767px) {
+    .bundle-blox__img-wrap {
+        position: absolute;
+        max-width: 106px;
+        left: 20px;
+        bottom: -20px;
+    }
+
+    .infor-box__content {
+        padding-left: 35px;
+    }
+
+    .column-one:nth-child(1) .infor-box__content {
+        padding-left: 37px;
+    }
+
+    .column-one:nth-child(2) .infor-box__content {
+        padding-left: 33px;
+    }
+
+    .column-one:nth-child(3) .infor-box__content {
+        padding-left: 25px;
+    }
+
+    .column-one:nth-child(4) .infor-box__content {
+        padding-left: 27px;
+    }
+
+    .column-one:first-child .bundle-blox__img-wrap {
+        max-width: 140px;
+        left: -7px;
+        bottom: -20px;
+    }
+
+    .column-one:nth-child(2n) .bundle-blox__img-wrap {
+        max-width: 115px;
+        left: 1px;
+        bottom: -34px;
+    }
+
+    .free-blox__info-box .infor-box__content {
+        max-width: 82%;
+        font-size: 12.93px;
+    }
+
+    .column-one:nth-child(3n) .bundle-blox__img-wrap {
+        max-width: 114px;
+        left: 6px;
+        bottom: -20px;
+    }
+
+    .column-one:nth-child(4n) .bundle-blox__img-wrap {
+        max-width: 107px;
+        left: 10px;
+        bottom: -18px;
+    }
+}
+
+@media screen and (max-width: 1080px) {
+    .discover-bundle__container {
+        padding: 0 20px;
+    }
+
+    .column-one {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 50%;
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+
+    .bundle-blox {
+        margin-bottom: 30px;
+    }
+
+    .bundle-blox__img-wrap {
+        position: absolute;
+        max-width: 111px;
+        bottom: -28px;
+        left: 6%;
+    }
+
+    .bundle-blox__info-box {
+        max-width: 77%;
+        margin: 0 0 0 auto;
+    }
+
+    .infor-box__content {
+        padding-left: 30px;
+    }
+
+    .free-blox__img-wrap img {
+        max-width: 90%;
+    }
+
+    .free-blox__img-wrap {
+        padding: 19px 10px 23px 10px;
+        flex: 0 0 50%;
+    }
+
+    .bundle-blox__free {
+        align-items: center;
+        gap: 5px;
+    }
+
+    .free-blox__info-box {
+        flex: 0 0 48%;
+    }
+
+    .free-blox__info-box .infor-box__content {
+        padding: 18px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+
+    .discover-bundle-section .shape {
+        display: none;
+    }
+
+    .discover-bundle-section {
+        position: relative;
+    }
+
+    .infor-box__content li {
+        font-size: 13.71px;
+    }
+
+    .discover-bundle-section::before {
+        content: "";
+        position: absolute;
+        right: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url(bg-icon-b.png);
+        background-position: top right;
+        background-size: 100%;
+        background-repeat: no-repeat;
+        z-index: -1;
+
+    }
+
+    .bundle-blox {
+        max-width: 48%;
+        margin: 0 auto 70px;
+    }
+
+    .discover-bundle__mobile-img {
+        display: block;
+        margin: 27px 0;
+    }
+
+    .discover-bundle__flex-column {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .bundle-blox__info-box {
+        max-width: 234px;
+    }
+
+    .infor-box__content {
+        padding-left: 55px;
+    }
+
+    .bundle-blox__img-wrap {
+        bottom: -15px;
+        left: 0;
+    }
+
+    .column-one {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 100%;
+        flex: 0 0 100%;
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .column-one:nth-child(2n) .bundle-blox__info-box {
+        margin: 0 auto 0 0;
+    }
+
+    .column-one:nth-child(2n) .bundle-blox__img-wrap {
+        right: 0;
+        left: auto;
+        bottom: -30px;
+        max-width: 125px;
+    }
+
+    .column-one:nth-child(3n) .bundle-blox__img-wrap {
+
+        bottom: -23px;
+        max-width: 116px;
+    }
+
+    .column-one:nth-child(2n) .infor-box__content {
+        padding-left: 16px;
+        padding-right: 29px;
+    }
+
+    .column-one:nth-child(4n) .bundle-blox__img-wrap {
+        bottom: -17px;
+        max-width: 100px;
+        right: 10px;
+    }
+
+    .column-two {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 100%;
+        flex: 0 0 100%;
+        max-width: 266px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .free-blox__img-wrap {
+        padding: 20px 0 0;
+    }
+
+    .discover-bundle__container {
+        padding: 0 20px;
+    }
+
+    .bundle-blox__free {
+        display: block;
+    }
+
+    .free-blox__info-box {
+        padding: 12px 17px;
+    }
+  .discover-bundle-section{
+    z-index: auto !important;
+  }
+
+    .featured-product__donate {
+        padding: 6px 7px;
+
+    }
+
+    .free-gift-text h3 {
+        font-size: 32.699px;
+    }
+
+    .infor-box__heading {
+        font-size: 21px;
+    }
+
+    .column-two .infor-box__heading {
+        font-size: 32px;
+    }
+
+    .free-gift-text {
+        height: 50px;
+    }
+
+    .column-one .infor-box__content {
+        font-size: 13.71px;
+    }
+
+    .column-two .infor-box__content {
+        font-size: 14.71px;
+    }
+
+    .infor-box__header {
+        padding: 12px 18px 12px 16px;
+    }
+
+    .bundle-button-wrap {
+        margin-top: 16px;
+    }
+
+    .column-one:first-child .bundle-blox__img-wrap {
+        bottom: -20px;
+        left: -12px;
+        max-width: 150px;
+    }
+
+    .column-one:nth-child(1) .infor-box__content {
+        padding-left: 40px;
+    }
+
+    .column-one:nth-child(1) .infor-box__content p {
+        max-width: 154px;
+    }
+
+    .column-one:nth-child(3) .infor-box__content {
+        padding-left: 27px;
+    }
+
+    .column-two .infor-box__content {
+        padding: 8px;
+    }
+    .landing-faq .section-title-area h2 span {
+        display: block;
+    }
+    .landing-faq .section-title-area p {
+        max-width: 82%;
+    }
+    .column-one:nth-child(3) .infor-box__heading span {
+        display: block;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .bundle-blox {
+        max-width: 100%;
+    }
+
+}

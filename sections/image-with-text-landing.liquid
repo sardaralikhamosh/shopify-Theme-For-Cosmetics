@@ -1,0 +1,96 @@
+{{ 'image-with-text-landing.css' | asset_url | stylesheet_tag: preload: true }}
+<div class="image-common-wrap clear">
+  <div class="image-content-block">
+
+    {% if section.settings.heading != blank %}
+        <div class="heading-text">{{section.settings.heading}}</div>
+    {% endif %}
+ 
+    {% if section.settings.text != blank %}
+        <div class="image-text-wrap">{{ section.settings.text }}</div>
+
+
+    {% endif %}
+    
+ </div>
+  <div class="image-block">
+
+    <div class="image-wrap">
+        {% if section.settings.image != blank %}
+            {{ section.settings.image |  image_url: width: auto |  image_tag  }}
+        {% endif %}
+       
+    </div>
+
+    <ul class="feature-list">
+
+    {%- for block in section.blocks -%}
+        {% liquid
+            assign text = block.settings.text
+            assign icon = block.settings.icon
+        %}
+           <li class="feature-item">
+            {% if icon != blank %}
+                <img  src="{{ icon | img_url:"master" }}" alt="{{icon.alt}}">
+            {% endif %}
+     
+                {% if text != blank %}
+                <span>  {{text}}</span>
+                {% endif %}
+           </li>
+    {%- endfor -%}
+</ul>
+
+ </div>
+</div>
+
+{% schema %}
+{
+  "name": "Image With Text Landing",
+  "tag": "section",
+  "class": "image-with-text-landing-wrap",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<p>Achieve Your Dream Tan Without the harmful chemicals found in all other products out there today! ☀️</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Unlock the secret to a flawless tan with the ALOESUN Tanning Bundle.   Experience a tanning ritual that's not only effective but also kind to your skin & the environment.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Enhanced Tan"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image With Text Landing"
+    }
+  ]
+}
+{% endschema %}

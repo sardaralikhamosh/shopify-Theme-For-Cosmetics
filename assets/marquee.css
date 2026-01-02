@@ -1,0 +1,38 @@
+.marque-wrap {
+  position: relative;
+  background: #39AEBA;
+  padding: 9px 0 11px;
+}
+
+.marque-common-wrap .container {
+  max-width: 672px;
+  margin: 0 auto;
+}
+
+@media only screen and (max-width: 750px) {
+  .marque-common-wrap .container {
+    padding: 0 15px;
+  }
+}
+.marque-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.marque-item svg {
+  width: 12px;
+  margin-bottom: -2px;
+}
+.marque-item-wrap.slick-slide {
+  margin-right: 20px;
+}
+.marque-item span {
+  color: #FFF;
+  text-align: center;
+  font-family: "Neue Montreal";
+  font-size: 15.31px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  text-transform: lowercase;
+}

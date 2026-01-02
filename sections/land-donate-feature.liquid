@@ -1,0 +1,76 @@
+{{ 'landing-donate-feature.css' | asset_url | stylesheet_tag: preload: true }}
+{%-  style  %} 
+.section-{{ section.id }} {
+    background: {{ section.settings.bg_color }};
+    color: {{ section.settings.text_color }};
+}
+.section-{{ section.id }} h2, 
+.section-{{ section.id }} p {
+    color: {{ section.settings.text_color }};
+}
+{% endstyle %}
+<div class="landing-donate-feature section-{{ section.id }}">
+    <div class="container">
+        <div class="shapes">
+            {% if section.settings.shape %}
+                {{ section.settings.shape |  image_url: width: auto |  image_tag  }}
+              {% endif %}
+        </div>
+        <div class="landing-donate-warp">
+            <div class="land-donate-feature">
+                <h2>{{ section.settings.title }}</h2>
+                <p>{{ section.settings.text }}</p>
+            </div>
+           <div class="land-dontate-feature-image">
+            {% if section.settings.image %}
+                {{ section.settings.image |  image_url: width: auto |  image_tag  }}
+              {% endif %}
+           </div>
+        </div>
+    </div>
+</div>
+
+{% schema %}
+{
+  "name": "Landing Donate Feature",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "shape",
+      "label": "Shape"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "default": "#fff",
+      "label": "Text Color"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "default": "#46BECC",
+      "label": "Background Color"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Landing Donate Feature"
+    }
+  ]
+}
+{% endschema %}

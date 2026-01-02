@@ -1,0 +1,166 @@
+.landing-features {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.landing-features .container {
+  max-width: 675px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.landing-features .shape1 {
+  position: absolute;
+  left: 50%;
+  top: -7%;
+  transform: translateX(-50%);
+  z-index: -1;
+}
+
+@media only screen and (max-width: 750px) {
+  .section-conetent-area {
+    padding: 0 25px;
+  }
+  .landing-features .shape1 {
+    left: 75%;
+    top: 24%;
+}
+
+}
+
+.landing-features-wrapper {
+  display: flex;
+  -moz-column-gap: 33px;
+  column-gap: 33px;
+  padding: 40px 0 45px;
+}
+
+.landing-features-wrapper .section-conetent-area{
+  flex: 0 0 316px;
+}
+.landing-features-wrapper .section-image-features {
+  flex: 0 0 337px;
+}
+
+@media only screen and (max-width: 750px) {
+  .landing-features-wrapper {
+    flex-wrap: wrap;
+    padding-bottom: 20px;
+  }
+  .landing-features-wrapper .section-conetent-area,
+  .landing-features-wrapper .section-image-features {
+    flex: 0 0 100%;
+  }
+}
+
+@media only screen and (max-width: 750px) {
+  .landing-features-wrapper .section-image-features {
+    text-align: center;
+  }
+  .landing-features-wrapper .image-wrap {
+    padding: 15px 0 0;
+  }
+}
+
+.section-conetent-area h2 {
+  margin: 0 0 25px;
+  color: #348993;
+  font-family: Neue Montreal;
+  font-size: 23.7px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  text-transform: uppercase;
+}
+
+.section-conetent-area h2 span {
+  color: #49BFCD;
+}
+
+.section-conetent-area h4 {
+  color: #323232;
+  font-family: Neue Montreal;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  margin: 24px 0 20px;
+}
+
+.section-conetent-area p {
+  color: #323232;
+  font-family: Neue Montreal;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  margin: 0;
+  max-width: 304px;
+}
+
+.feature-image-wrap .image-wrap img {
+  width: 100%;
+  height: auto;
+}
+
+.feature-image-wrap  {
+  position: relative;
+  margin-bottom: 18px;
+  max-width: 309px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.feature-image-wrap .f-logo {
+  position: absolute;
+  left: 0px;
+  top: 20px;
+  display: none;
+  @media only screen and (max-width: 750px) {
+    display: block;
+  }
+
+}
+
+.features-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.features-wrap .features-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  -moz-column-gap: 6px;
+  column-gap: 6px;
+  padding: 6px 11px;
+  height: 29.524px;
+  border-radius: 92.262px;
+  border: 1.384px dashed #49BFCD;
+  background: #FFF;
+  margin-bottom: 12px;
+}
+
+.features-wrap .features-item:nth-child(odd) {
+  margin-right: 14px;
+}
+
+.features-wrap .features-item span {
+  color: #404040;
+  font-family: Neue Montreal;
+  font-size: 12.917px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 124%;
+  /* 16.017px */
+  text-transform: uppercase;
+}
+
+.features-wrap .features-item svg {
+  width: 15.742px;
+  height: 15.742px;
+}
+
+/*# sourceMappingURL=landing-features.css.map */

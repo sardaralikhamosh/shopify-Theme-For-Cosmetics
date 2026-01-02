@@ -1,0 +1,228 @@
+<div class="three-column-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>How It Works</h2>
+      <p>Simple steps to get started with our product</p>
+    </div>
+    
+    <div class="columns-wrapper">
+      <!-- Column 1 -->
+      <div class="column">
+        <!-- Top: Icon -->
+        <div class="column-icon">
+          <span class="icon-number">1</span>
+        </div>
+        
+        <!-- Content: Title/Desc (left) + Image (right) -->
+        <div class="column-content">
+          <!-- Left side - Text -->
+          <div class="column-text">
+            <h3>Step One</h3>
+            <p>Start by preparing your workspace. Make sure you have all the necessary tools and materials ready before beginning.</p>
+          </div>
+          
+          <!-- Right side - Image -->
+          <div class="column-image">
+            <img src="https://cdn.shopify.com/s/files/1/0533/2089/files/placeholder-images-image_large.png?v=1530129081" 
+                 alt="Step One" 
+                 width="400" 
+                 height="300"
+                 loading="lazy">
+          </div>
+        </div>
+      </div>
+      
+      <!-- Column 2 -->
+      <div class="column">
+        <!-- Top: Icon -->
+        <div class="column-icon">
+          <span class="icon-number">2</span>
+        </div>
+        
+        <!-- Content: Title/Desc (left) + Image (right) -->
+        <div class="column-content">
+          <!-- Left side - Text -->
+          <div class="column-text">
+            <h3>Step Two</h3>
+            <p>Follow the detailed instructions carefully. Take your time to ensure each step is completed correctly.</p>
+          </div>
+          
+          <!-- Right side - Image -->
+          <div class="column-image">
+            <img src="https://cdn.shopify.com/s/files/1/0533/2089/files/placeholder-images-image_large.png?v=1530129081" 
+                 alt="Step Two" 
+                 width="400" 
+                 height="300"
+                 loading="lazy">
+          </div>
+        </div>
+      </div>
+      
+      <!-- Column 3 -->
+      <div class="column">
+        <!-- Top: Icon -->
+        <div class="column-icon">
+          <span class="icon-number">3</span>
+        </div>
+        
+        <!-- Content: Title/Desc (left) + Image (right) -->
+        <div class="column-content">
+          <!-- Left side - Text -->
+          <div class="column-text">
+            <h3>Step Three</h3>
+            <p>Review your work and make any necessary adjustments. Your project is now complete and ready to use!</p>
+          </div>
+          
+          <!-- Right side - Image -->
+          <div class="column-image">
+            <img src="https://cdn.shopify.com/s/files/1/0533/2089/files/placeholder-images-image_large.png?v=1530129081" 
+                 alt="Step Three" 
+                 width="400" 
+                 height="300"
+                 loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .three-column-section {
+    padding: 80px 20px;
+    background: #f8f9fa;
+  }
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  
+  .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  
+  .section-header h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+    color: #333;
+  }
+  
+  .section-header p {
+    font-size: 18px;
+    color: #666;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .columns-wrapper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  
+  .column {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  
+  .column-icon {
+    text-align: center;
+    margin-bottom: 25px;
+  }
+  
+  .icon-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    background: #4a6cf7;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    border-radius: 50%;
+  }
+  
+  .column-content {
+    display: flex;
+    gap: 20px;
+    flex: 1;
+  }
+  
+  .column-text {
+    flex: 1;
+  }
+  
+  .column-text h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #333;
+  }
+  
+  .column-text p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #666;
+    margin: 0;
+  }
+  
+  .column-image {
+    flex: 1;
+    min-width: 150px;
+  }
+  
+  .column-image img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+  
+  /* Responsive */
+  @media (max-width: 992px) {
+    .columns-wrapper {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .columns-wrapper {
+      grid-template-columns: 1fr;
+    }
+    
+    .column-content {
+      flex-direction: column;
+    }
+    
+    .column-image {
+      min-width: 100%;
+      margin-top: 15px;
+    }
+    
+    .column-image img {
+      height: 200px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .three-column-section {
+      padding: 40px 15px;
+    }
+    
+    .section-header h2 {
+      font-size: 28px;
+    }
+    
+    .column {
+      padding: 20px;
+    }
+  }
+</style>

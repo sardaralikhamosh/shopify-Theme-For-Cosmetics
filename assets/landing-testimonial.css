@@ -1,0 +1,197 @@
+.landing-testimonial {
+  padding: 40px 0 50px;
+  position: relative;
+  overflow: hidden;
+}
+@media only screen and (max-width: 750px) {
+  .landing-testimonial {
+    padding: 60px 0 40px;
+  }
+}
+.landing-testimonial .container {
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+}
+.landing-testimonial .section-title-area h2 {
+  margin: 10px auto 30px;
+  color: #FFF;
+  text-align: center;
+  font-family: Neue Montreal;
+  font-size: 35.7px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  text-transform: uppercase;
+  max-width: 290px;
+}
+.landing-testimonial .section-title-area p {
+  max-width: 230px;
+  margin: 0 auto;
+}
+.landing-testimonial .section-button {
+  max-width: 295px;
+  margin: 60px auto 0;
+  text-align: center;
+}
+.landing-testimonial .section-button a {
+  color: #0F2336;
+  text-align: center;
+  font-family: Montserrat;
+  font-size: 15.21px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  text-transform: uppercase;
+  display: flex;
+  width: 293px;
+  justify-content: center;
+  align-items: center;
+  gap: 15.105px;
+  height: 43.23px;
+  border-radius: 24.168px;
+  background: #F9F287;
+  text-decoration: none;
+  transition: all 0.3s ease-in-out;
+}
+.landing-testimonial .section-button a:hover {
+  background: #FFF;
+}
+.landing-testimonial .section-button p {
+  margin: 10px 0 0;
+  color: #FFF;
+  font-family: Neue Montreal;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+.landing-testimonial .shape {
+  position: absolute;
+  right: -12px;
+  top: -26px;
+}
+@media only screen and (max-width: 750px) {
+  .landing-testimonial .shape {
+    right: -95%;
+  }
+}
+
+.landing-testimonial-slider {
+  position: relative;
+}
+.landing-testimonial-slider ul.slick-dots {
+  left: 46%;
+  position: absolute;
+  bottom: -15%;
+  transform: translateX(-50%);
+  margin: 0;
+  display: none !important;
+}
+.landing-testimonial-slider ul.slick-dots li {
+  width: 5px;
+  height: 5px;
+  background: #88D8E2;
+  margin-right: 10px;
+  border-radius: 50%;
+  transition: all 0.3s ease-in-out;
+}
+.landing-testimonial-slider ul.slick-dots li.slick-active {
+  background: #358D98;
+  width: 10px;
+  height: 10px;
+}
+.landing-testimonial-slider ul.slick-dots button {
+  display: none;
+}
+@media only screen and (max-width: 750px) {
+  .landing-testimonial-slider ul.slick-dots {
+    display: flex !important;
+    align-items: center;
+  }
+}
+
+.landing-testimonial-item-wrap.slick-slide {
+  margin-right: 15px;
+}
+.landing-testimonial-item-wrap.slick-slide:last-child {
+  margin-right: 0;
+}
+@media only screen and (max-width: 750px) {
+  .landing-testimonial-item-wrap.slick-slide {
+    margin: 0 20px;
+  }
+}
+
+.landing-testimonial-item-card {
+  border-radius: 15px;
+  border: 1px solid #49BFCD;
+  background: #FFF;
+  box-shadow: 3px 3px 0px 0px #49BFCD;
+  padding: 20px 22px;
+}
+.landing-testimonial-item-card .land-testi-star svg {
+  width: 71px;
+  height: 16.385px;
+}
+.landing-testimonial-item-card h3 {
+  margin: 10px 0 12px;
+  color: #000;
+  font-family: Neue Montreal;
+  font-size: 17px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+.landing-testimonial-item-card p {
+  margin: 0 0 10px;
+  color: #000;
+  font-family: Neue Montreal;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+.landing-testimonial-item-card .land-testimonial-author {
+  display: flex;
+  align-items: center;
+}
+.landing-testimonial-item-card .land-testimonial-author .image-wrap {
+  margin-right: 8px;
+}
+.landing-testimonial-item-card .land-author-name {
+  display: flex;
+  align-items: center;
+  color: #000;
+font-family: Neue Montreal;
+font-size: 12px;
+font-style: normal;
+font-weight: 500;
+line-height: 135.5%; /* 16.26px */
+}
+.landing-testimonial-item-card .land-author-name svg {
+  margin-left: 4px;
+}
+.landing-testimonial span.slick-btn.slick-prev.slick-arrow {
+  left: -5%;
+}
+.landing-testimonial span.slick-btn.slick-next.slick-arrow {
+  right: -4%;
+}
+.landing-testimonial span.slick-btn.slick-arrow svg {
+  width: 35px;
+  height: 35px;
+}
+@media only screen and (max-width: 768px) {
+
+  .landing-testimonial-item-card {
+    max-width: 318px;
+    margin: 0 auto;
+}
+.landing-testimonial span.slick-btn.slick-prev.slick-arrow {
+  left: 1%;
+}
+.landing-testimonial span.slick-btn.slick-next.slick-arrow {
+  right: 1%;
+}
+}

@@ -1,0 +1,280 @@
+{{ 'component-slick-arrows.css' | asset_url | stylesheet_tag: preload: true }}
+{{ 'component-slider.css' | asset_url | stylesheet_tag: preload: true }}
+{{ 'component-slideshow.css' | asset_url | stylesheet_tag: preload: true }}
+{{ 'marquee.css' | asset_url | stylesheet_tag: preload: true }}
+{%- liquid
+assign columns_extra_large = section.settings.columns_extra_large
+  assign columns_large = section.settings.columns_large
+  assign columns_madium = section.settings.columns_madium
+  assign columns_mobile = section.settings.columns_mobile
+
+  assign center_enabled = section.settings.center_enabled
+  assign center_mode_padding = section.settings.center_mode_padding
+  assign image_ratio = section.settings.image_ratio
+  if image_ratio == "adapt"
+
+   assign image_ratio = true
+  else
+    assign image_ratio = false
+  endif
+
+  if center_enabled and columns_mobile == '1'
+  assign center_mode_on = true 
+  assign centerMode = 'center-mode'
+else
+  assign center_mode_on = false 
+  assign center_mode_padding = '0'
+endif
+
+  assign carousel_enabled = section.settings.carousel_enabled
+  assign dot_enabled = section.settings.dot_enabled
+  assign arrow_enabled = section.settings.arrow_enabled
+  assign arrow_position = section.settings.arrow_position
+  assign autoplay = section.settings.autoplay_enabled
+  assign autoplay_timeout = section.settings.autoplay_timeout | times: 1000.0
+  assign arrow_disabled = section.settings.arrow_disabled 
+  assign arrow_mobile = true
+ if arrow_disabled 
+ assign arrow_mobile = false
+ endif 
+-%}
+{% capture data_slick %}
+  
+  data-slick='{
+    "dots": {{ dot_enabled }}, 
+    "autoplay": {{ autoplay }}, 
+    "infinite": true, 
+    "slidesToShow": {{columns_extra_large}}, 
+    "slidesToScroll": 1, 
+    "fade": false,
+    "cssEase": "linear", 
+    "centerMode": false,
+    "arrows": {{arrow_enabled}}, 
+    "autoplaySpeed": {{ autoplay_timeout }}, 
+    "pauseOnHover": false,
+    "variableWidth": true,
+    "adaptiveHeight": {{image_ratio}},
+    "responsive": [
+      {
+        "breakpoint": 1200,
+        "settings": {
+          "centerMode": false,
+          "slidesToShow":{{columns_large}}
+        }
+      },
+        {
+          "breakpoint": 1024,
+          "settings": {
+            "centerMode": false,
+            "slidesToShow":{{columns_madium}}
+          }
+        },
+        {
+          "breakpoint": 767,
+          "settings": {
+            "arrows": {{arrow_mobile}}, 
+            "centerMode": {{center_mode_on}},
+            "slidesToShow":{{columns_mobile}},
+            "autoplaySpeed": 0, 
+            "speed": 2000
+          }
+        }
+      ]
+    }'
+  {% endcapture %}
+
+<div class="marque-common-wrap clear">
+    <div class="container">
+        <div class="marque-slider">
+            {% if carousel_enabled %}
+            <slideshows-component>
+            <div
+                class="marque-slider slick {{centerMode}} {{arrow_position}} {{arrow__postion}}"
+                id="Slider-{{ section.id }}"
+                {{data_slick}}
+                style="--center-padding:{{center_mode_padding | append:"px"}}"
+            >
+            {% endif %}
+              {%- for block in section.blocks -%}
+              {% liquid
+                  assign text = block.settings.text
+                  assign icon = block.settings.icon
+              %}
+               <div 
+               class="marque-item-wrap" 
+               {{ block.shopify_attributes }}
+               {% if carousel_enabled %}
+                id="slideshow_slide_{{ block.id }}"
+              {% endif %}
+               >
+                <div class="marque-item">
+                    {% if icon != blank %}
+                        {{ icon }}
+                    {% endif %}
+            
+                    {% if text != blank %}
+                    <span>  {{text}}</span>
+                    {% endif %}
+                </div>
+               </div>
+              {%- endfor -%}
+              {% if carousel_enabled %}
+                  </div>
+                  </slideshows-component>
+              {% endif %}
+        </div>
+    </div>
+</div>
+
+{%- if request.design_mode -%}
+  <script src="{{ 'slideshow.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Marquee Text",
+  "tag": "section",
+  "class": "marque-wrap",
+  "settings": [
+    {
+      "type": "range",
+      "id": "columns_extra_large",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3,
+      "label": "Number of columns on Big"
+    },
+    {
+      "type": "range",
+      "id": "columns_large",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3,
+      "label": "Number of columns on Large"
+    },
+    {
+      "type": "range",
+      "id": "columns_madium",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3,
+      "label": "Number of columns on Madium"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Layout"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "default": "1",
+      "label": "Number of columns on Small",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 Columns"
+        },
+        {
+          "value": "2",
+          "label": "2 Columns"
+        },
+        {
+          "value": "3",
+          "label": "3 Columns"
+        },
+        {
+          "value": "4",
+          "label": "4 Columns"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "center_enabled",
+      "label": "Center Moode Enable",
+      "default": false,
+      "info": "It will be Work on mobile slider where column 1"
+    },
+    {
+      "type": "range",
+      "id": "center_mode_padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 30,
+      "label": "Center Mode Padding"
+    },
+    {
+      "type": "header",
+      "content": "Carousel Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "carousel_enabled",
+      "label": "Carousel Enable",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "arrow_enabled",
+      "label": "Enable Arrow",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "arrow_disabled",
+      "label": "Arrow Disabled In Mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "dot_enabled",
+      "label": "Dot Enable",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay_enabled",
+      "label": "Enable Autoplay",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "autoplay_timeout",
+      "label": "Change Slides Every",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 7,
+      "unit": "s"
+    }
+  ],
+  "blocks": [
+    {
+        "type": "marquee",
+        "name": "Marquee Text",
+        "settings": [ 
+            {
+                "type": "html",
+                "id": "icon",
+                "label": "Icon"
+            },
+            {
+                "type": "text",
+                "id": "text",
+                "label": "Marquee Text",
+                "default": "VEGAN"
+            }
+        ]
+    }
+],
+  "presets": [
+    {
+      "name": "Marquee Text"
+    }
+  ]
+}
+{% endschema %}

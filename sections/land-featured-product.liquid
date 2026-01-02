@@ -1,0 +1,234 @@
+{%- liquid
+  assign product = all_products[section.settings.product]
+   assign accordions = product.metafields.custom.accordions.value 
+-%}
+
+<div class="shape-picker">
+  <svg width="123" height="36" viewBox="0 0 123 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M71.7364 35.0568C53.2113 35.6775 50.3705 -3.47349 37.4554 21.4256C32.0125 32.9083 18.2858 39.2345 7.85344 29.5184C4.36805 26.224 0.357462 21.2107 0.405207 16.1736C0.357462 10.5158 8.54575 8.29568 11.5059 13.0224C13.0099 15.5291 14.6094 18.3222 16.7102 20.2081C25.9488 27.8951 27.0709 0.0835256 45.2379 0.202888C52.6384 -0.0597098 59.8479 6.33814 63.4288 12.3301C64.9089 13.858 70.0653 24.1948 72.739 21.8553C75.7947 18.9906 78.2775 15.2665 80.7841 11.805C86.3941 4.42833 97.4233 3.66441 103.964 10.1816C105.516 11.6856 106.686 13.4283 107.999 15.0516C108.476 15.6246 109.312 15.6962 109.885 15.2426C110.004 15.1471 110.1 15.0277 110.171 14.9084C112.272 11.5424 115.089 9.17897 119.41 11.3991C127.694 16.7704 118.24 28.3009 111.15 29.3274C105.874 30.0436 101.482 27.6802 97.853 22.9773C96.6355 21.4972 95.7283 19.0145 93.7708 18.6564C89.1872 16.8182 85.5825 34.9136 71.7364 35.0568Z" fill="#F9F287"/>
+    </svg>
+    
+</div>
+
+<section class="section-featured-product-landing" id="fetureproduct__{{section.id}}">
+  <div class="featured-product__container">
+
+    <div class="featured-product__inner-flex"> 
+
+    <div class="featured-product__image-wrap">
+      <div class="featured-prouduct__image-wrapper">
+
+
+      <div class="featured-prouduct__image-list product__slider-main">
+        {%- for media in product.media -%}
+
+                <div class="prouduct__image-item" data-media-id="{{ media.id }}">
+                  <div class="prouduct__image-wrap">
+                  {% case media.media_type %}
+                    {% when "image" %}
+                      <img src="{{ media | img_url: 'master' }}"   alt="{{ media.alt | escape }}"  >
+                    {% endcase %}
+                  </div>
+                </div>
+
+      {%- endfor -%}
+      
+      </div>
+      <div class="featured-prouduct__thumbnail-list product__slider-thumb">
+        {%- for media in product.media -%}
+
+          <div class="prouduct__thumbnail-item" data-media-id="{{ media.id }}">
+            <div class="prouduct__thumbnail-wrap">
+          {% case media.media_type %}
+            {% when "image" %}
+              <img src="{{ media | img_url: 'master' }}"   alt="{{ media.alt | escape }}" >
+            {% endcase %}
+        </div>
+      </div>
+      {%- endfor -%}
+      
+      </div>
+
+    </div>
+
+
+       {% if accordions != blank %}
+      
+        <div class="accordion__container accordion__container-desktop">    
+
+                {% for accordion in accordions %}
+
+                      <div class="accordion__item">
+                          <div class="accordion__head">
+                            <p>{{ accordion.heading | metafield_tag }}</p> 
+                          </div>
+                          <div class="accordion__content">
+                            <p>{{ accordion.text | metafield_tag }}</p>
+                          </div>
+                        </div>
+                {% endfor %}
+
+        </div>
+
+      {% endif %}
+          
+    </div>
+    <div class="featured-product__info-wrap">
+
+      {% if section.settings.review_text != blank %}
+        
+  
+      <div class="featured-product__review">
+        <svg xmlns="http://www.w3.org/2000/svg" width="86" height="17" viewBox="0 0 86 17" fill="none">
+          <path d="M9.08578 1.07665C9.1575 0.870718 9.44874 0.870718 9.52046 1.07665L11.2413 6.01724C11.2735 6.10972 11.3607 6.17169 11.4586 6.17169H16.9913C17.2181 6.17169 17.3082 6.4651 17.1204 6.59235L12.6725 9.60704C12.5862 9.66555 12.55 9.77478 12.5843 9.87325L14.2896 14.7694C14.3625 14.9787 14.1266 15.16 13.9432 15.0356L9.43224 11.9783C9.35427 11.9254 9.25197 11.9254 9.17399 11.9783L4.66307 15.0356C4.47964 15.16 4.24372 14.9787 4.3166 14.7694L6.02193 9.87325C6.05623 9.77478 6.02004 9.66555 5.93372 9.60704L1.48579 6.59235C1.29805 6.4651 1.38812 6.17169 1.61492 6.17169H7.14763C7.24556 6.17169 7.33277 6.10972 7.36498 6.01724L9.08578 1.07665Z" fill="#F9F287"/>
+          <path d="M25.9432 1.07665C26.0149 0.870718 26.3062 0.870718 26.3779 1.07665L28.0987 6.01724C28.1309 6.10972 28.2181 6.17169 28.316 6.17169H33.8487C34.0755 6.17169 34.1656 6.4651 33.9779 6.59235L29.5299 9.60704C29.4436 9.66555 29.4074 9.77478 29.4417 9.87325L31.1471 14.7694C31.2199 14.9787 30.984 15.16 30.8006 15.0356L26.2897 11.9783C26.2117 11.9254 26.1094 11.9254 26.0314 11.9783L21.5205 15.0356C21.3371 15.16 21.1011 14.9787 21.174 14.7694L22.8794 9.87325C22.9137 9.77478 22.8775 9.66555 22.7911 9.60704L18.3432 6.59235C18.1555 6.4651 18.2455 6.17169 18.4723 6.17169H24.0051C24.103 6.17169 24.1902 6.10972 24.2224 6.01724L25.9432 1.07665Z" fill="#F9F287"/>
+          <path d="M42.8001 1.07665C42.8719 0.870718 43.1631 0.870718 43.2348 1.07665L44.9556 6.01724C44.9878 6.10972 45.075 6.17169 45.173 6.17169H50.7057C50.9325 6.17169 51.0225 6.4651 50.8348 6.59235L46.3869 9.60704C46.3006 9.66555 46.2644 9.77478 46.2987 9.87325L48.004 14.7694C48.0769 14.9787 47.8409 15.16 47.6575 15.0356L43.1466 11.9783C43.0686 11.9254 42.9663 11.9254 42.8883 11.9783L38.3774 15.0356C38.194 15.16 37.9581 14.9787 38.031 14.7694L39.7363 9.87325C39.7706 9.77478 39.7344 9.66555 39.6481 9.60704L35.2001 6.59235C35.0124 6.4651 35.1025 6.17169 35.3293 6.17169H40.862C40.9599 6.17169 41.0471 6.10972 41.0793 6.01724L42.8001 1.07665Z" fill="#F9F287"/>
+          <path d="M59.6574 1.07665C59.7292 0.870718 60.0204 0.870718 60.0921 1.07665L61.8129 6.01724C61.8451 6.10972 61.9323 6.17169 62.0303 6.17169H67.563C67.7898 6.17169 67.8798 6.4651 67.6921 6.59235L63.2442 9.60704C63.1579 9.66555 63.1217 9.77478 63.156 9.87325L64.8613 14.7694C64.9342 14.9787 64.6982 15.16 64.5148 15.0356L60.0039 11.9783C59.9259 11.9254 59.8236 11.9254 59.7456 11.9783L55.2347 15.0356C55.0513 15.16 54.8154 14.9787 54.8883 14.7694L56.5936 9.87325C56.6279 9.77478 56.5917 9.66555 56.5054 9.60704L52.0574 6.59235C51.8697 6.4651 51.9598 6.17169 52.1866 6.17169H57.7193C57.8172 6.17169 57.9044 6.10972 57.9366 6.01724L59.6574 1.07665Z" fill="#F9F287"/>
+          <path d="M76.5147 1.07665C76.5865 0.870718 76.8777 0.870718 76.9494 1.07665L78.6702 6.01724C78.7024 6.10972 78.7896 6.17169 78.8876 6.17169H84.4203C84.6471 6.17169 84.7371 6.4651 84.5494 6.59235L80.1015 9.60704C80.0152 9.66555 79.979 9.77478 80.0133 9.87325L81.7186 14.7694C81.7915 14.9787 81.5555 15.16 81.3721 15.0356L76.8612 11.9783C76.7832 11.9254 76.6809 11.9254 76.6029 11.9783L72.092 15.0356C71.9086 15.16 71.6727 14.9787 71.7456 14.7694L73.4509 9.87325C73.4852 9.77478 73.449 9.66555 73.3627 9.60704L68.9147 6.59235C68.727 6.4651 68.8171 6.17169 69.0439 6.17169H74.5766C74.6745 6.17169 74.7617 6.10972 74.7939 6.01724L76.5147 1.07665Z" fill="#F9F287"/>
+        </svg>
+        
+        <span> {{section.settings.review_text }} </span>
+      </div>
+    {% endif %}
+      <div class="featured-product__ventor">
+        <span>{{ product.vendor }}</span>
+      </div>
+
+      <h2 class="featured-product__title">{{ product.title }}</h2>
+
+      <div class="featured-product__description">
+        {{ product.description }}
+      </div>
+
+      {% if product.metafields.custom.donate_text != blank %}
+        <div class="featured-product__donate">
+          <span>{{product.metafields.custom.donate_text }}</span>
+        </div>
+  
+      {% endif %}
+
+  
+      <div class="featured-product__price-flex">
+       
+        <div class="featured-product__price"> 
+        <span class="regular-price">{{ product.price | money }}</span>
+
+        {%- if product.compare_at_price > product.price -%}
+          <span class="sale-price">{{ product.compare_at_price | money }}</span>
+        {%- endif -%}
+      </div>
+
+        {%- liquid
+          assign variant = variant | default: product.selected_or_first_available_variant
+        -%}
+
+        {%- if product.compare_at_price > product.price -%}
+          {%- assign savings = variant.compare_at_price
+            | minus: variant.price
+            | times: 100.0
+            | divided_by: variant.compare_at_price
+            | round
+            | append: '%'
+          -%}
+          <span class="save-badge">Save {{ savings }}</span>
+        {%- endif -%}
+      </div>
+
+      {% assign product_feature_list = product.metafields.custom.product_feature_list.value %}
+      <ul class="featured-product__list">
+        {% for product_feature in product_feature_list %}
+          <li class="featured-product__item">
+            <span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M7.93494 0.164307C3.59354 0.164307 0.0638428 3.694 0.0638428 8.0354C0.0638428 12.3768 3.59354 15.9065 7.93494 15.9065C12.2763 15.9065 15.806 12.3768 15.806 8.0354C15.806 3.694 12.2763 0.164307 7.93494 0.164307Z" fill="#49BFCD"/>
+                <path d="M6.38302 11.6233C5.3534 10.6206 4.33007 9.60869 3.2973 8.60597C3.18394 8.49558 3.18394 8.3116 3.2973 8.20121L4.48435 7.04517C4.59771 6.93478 4.78663 6.93478 4.89998 7.04517L6.59713 8.69797L10.9612 4.44485C11.0777 4.33446 11.2635 4.33446 11.38 4.44485L12.5702 5.60396C12.6867 5.71741 12.6867 5.89833 12.5702 6.00872L6.79865 11.6233C6.6853 11.7368 6.49952 11.7368 6.38302 11.6233Z" fill="white"/>
+              </svg>
+            </span>
+            <span>{{ product_feature }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+      <form action="/cart" id="addToCart" method="post">
+        {% assign current_variant = product.selected_or_first_available_variant %}
+        <input type="hidden" name="id" value="{{current_variant.id }}">
+        <input type="submit" value="GO" name="checkout" style="display: none;">
+        <button type="button" name="add" class="featured-prouduct__add-to-cart btn  btn--primary ">
+          <span> CHECKOUT NOW → </span>
+        </button>
+      </form>
+
+      {% if section.settings.offer_text != blank %}
+           <div class="offer_text">
+            {{section.settings.offer_text}}
+              </div>
+      {% endif %}
+
+
+
+      <ul class="featured-prouduct__payment-list">
+        {%- for type in shop.enabled_payment_types -%}
+          <li>
+            <a href="javascript:void(0)">
+              {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+
+
+      {% if accordions != blank %}
+      
+        <div class="accordion__container accordion__container-mobile">    
+
+                {% for accordion in accordions %}
+
+                      <div class="accordion__item">
+                          <div class="accordion__head">
+                            <p>{{ accordion.heading | metafield_tag }}</p> 
+                          </div>
+                          <div class="accordion__content">
+                            <p>{{ accordion.text | metafield_tag }}</p>
+                          </div>
+                        </div>
+                {% endfor %}
+
+        </div>
+
+      {% endif %}
+
+
+    </div>
+  </div>
+</div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Product Landing",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:sections.featured-product.settings.product.label"
+    },
+    {
+      "type": "richtext",
+      "id": "review_text",
+      "label": "Review Text"
+    },
+    {
+      "type": "richtext",
+      "id": "offer_text",
+      "label": "Offer Text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Product Landing"
+    }
+  ]
+}
+{% endschema %}

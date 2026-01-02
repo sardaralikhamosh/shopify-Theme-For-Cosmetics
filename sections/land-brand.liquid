@@ -1,0 +1,60 @@
+{{ 'landing-brand.css' | asset_url | stylesheet_tag: preload: true }}
+{%-  style  %} 
+.section-{{ section.id }} {
+    background: {{ section.settings.bg_color }};
+    color: {{ section.settings.text_color }};
+}
+.section-{{ section.id }} h2 {
+    color: {{ section.settings.text_color }};
+}
+{% endstyle %}
+<div class="landing-brand section-{{ section.id }}">
+    <div class="container">
+        <div class="landing-brand-wrapper">
+            <div class="section-title-area">
+              <h2>{{ section.settings.title }}</h2>
+            </div>
+            <div class="brand-slider-wrapper">
+              <div class="image-wrap">
+                {% if section.settings.image %}
+                  {{ section.settings.image |  image_url: width: auto |  image_tag  }}
+                {% endif %}
+              </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% schema %}
+{
+  "name": "Landing Brand",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "Text"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "default": "#fff",
+      "label": "Text Color"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "default": "#46BECC",
+      "label": "Background Color"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Landing Brand"
+    }
+  ]
+}
+{% endschema %}

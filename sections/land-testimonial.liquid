@@ -1,0 +1,377 @@
+{{ 'landing-testimonial.css' | asset_url | stylesheet_tag: preload: true }}
+{{ 'component-slick-arrows.css' | asset_url | stylesheet_tag: preload: true }}
+{{ 'component-slider.css' | asset_url | stylesheet_tag: preload: true }}
+{{ 'component-slideshow.css' | asset_url | stylesheet_tag: preload: true }}
+
+{%- liquid
+assign columns_extra_large = section.settings.columns_extra_large
+  assign columns_large = section.settings.columns_large
+  assign columns_madium = section.settings.columns_madium
+  assign columns_mobile = section.settings.columns_mobile
+
+  assign center_enabled = section.settings.center_enabled
+  assign center_mode_padding = section.settings.center_mode_padding
+  assign image_ratio = section.settings.image_ratio
+  if image_ratio == "adapt"
+
+   assign image_ratio = true
+  else
+    assign image_ratio = false
+  endif
+
+  if center_enabled and columns_mobile == '1'
+  assign center_mode_on = true 
+  assign centerMode = 'center-mode'
+else
+  assign center_mode_on = false 
+  assign center_mode_padding = '0'
+endif
+
+  assign carousel_enabled = section.settings.carousel_enabled
+  assign dot_enabled = section.settings.dot_enabled
+  assign arrow_enabled = section.settings.arrow_enabled
+  assign arrow_position = section.settings.arrow_position
+  assign autoplay = section.settings.autoplay_enabled
+  assign autoplay_timeout = section.settings.autoplay_timeout | times: 1000.0
+  assign arrow_disabled = section.settings.arrow_disabled 
+  assign arrow_mobile = false
+ if arrow_disabled 
+ assign arrow_mobile = true
+ endif 
+-%}
+{% capture data_slick %}
+  
+  data-slick='{
+    "dots": {{ dot_enabled }}, 
+    "autoplay": {{ autoplay }}, 
+    "infinite": true, 
+    "slidesToShow": {{columns_extra_large}}, 
+    "slidesToScroll": 1, 
+    "fade": false,
+    "cssEase": "linear", 
+    "centerMode": false,
+    "arrows": {{arrow_enabled}}, 
+    "autoplaySpeed": {{ autoplay_timeout }}, 
+    "pauseOnHover": false,
+    "spaceBetween": 32,
+    "adaptiveHeight": {{image_ratio}},
+    "responsive": [
+      {
+        "breakpoint": 1200,
+        "settings": {
+          "centerMode": false,
+          "slidesToShow":{{columns_large}}
+        }
+      },
+        {
+          "breakpoint": 1024,
+          "settings": {
+            "centerMode": false,
+            "slidesToShow":{{columns_madium}}
+          }
+        },
+        {
+          "breakpoint": 767,
+          "settings": {
+            "arrows": {{arrow_mobile}}, 
+            "centerMode": {{center_mode_on}},
+            "slidesToShow":{{columns_mobile}}
+          }
+        }
+      ]
+    }'
+{% endcapture %}
+{%-  style  %} 
+.section-{{ section.id }} {
+    background: {{ section.settings.bg_color }};
+    color: {{ section.settings.text_color }};
+}
+.section-{{ section.id }} h2 {
+    color: {{ section.settings.text_color }};
+}
+{% endstyle %}
+<div class="landing-testimonial section-{{ section.id }}">
+  <div class="shape">
+    {% if section.settings.shape %}
+      {{ section.settings.shape |  image_url: width: auto |  image_tag  }}
+    {% endif %}
+  </div>
+    <div class="container">
+        <div class="landing-testimonial-wrapper">
+            <div class="section-title-area">
+              <p>{{ section.settings.star }}</p>
+              <h2>{{ section.settings.title }}</h2>
+            </div>
+            <div class="landing-testimonial-slider-wrapper">
+            {% if carousel_enabled %}
+              <slideshows-component>
+              <div
+                  class="landing-testimonial-slider slick {{centerMode}} {{arrow_position}} {{arrow__postion}}"
+                  id="Slider-{{ section.id }}"
+                  {{data_slick}}
+                  style="--center-padding:{{center_mode_padding | append:"px"}}"
+              >
+              {% endif %}
+            {%- for block in section.blocks -%}
+               <div 
+               class="landing-testimonial-item-wrap" 
+               {{ block.shopify_attributes }}
+               {% if carousel_enabled %}
+                id="slideshow_slide_{{ block.id }}"
+              {% endif %}
+               >
+                    <div class="landing-testimonial-item-card">
+                        <div class="land-testi-star">
+                            {{ block.settings.star }}
+                        </div>
+                        <div class="landing-testimonial-title">
+                            <h3>{{ block.settings.title }}</h3>
+                        </div>
+                        <div class="landing-testimonial-info">
+                            <p>{{ block.settings.text }}</p>
+                        </div>
+                        <div class="land-testimonial-author">
+                          <div class="image-wrap">
+                            {% if block.settings.image %}
+                                {{ block.settings.image |  image_url: width: auto |  image_tag  }}
+                            {% endif %}
+                          </div>
+                          <div class="land-author-name">
+                            {{ block.settings.name }}
+                            {% if block.settings.verified %}
+                              - Verified Buyer
+                              <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 19 19" fill="none">
+                                <path d="M14.4808 3.52676C14.6559 3.95008 14.9918 4.28657 15.4149 4.46224L16.8983 5.07671C17.3216 5.25207 17.658 5.58842 17.8333 6.01178C18.0087 6.43513 18.0087 6.91081 17.8333 7.33416L17.2193 8.81656C17.0439 9.2401 17.0436 9.71626 17.2199 10.1396L17.8328 11.6216C17.9197 11.8312 17.9645 12.056 17.9645 12.283C17.9646 12.51 17.9199 12.7347 17.833 12.9445C17.7462 13.1542 17.6188 13.3447 17.4583 13.5052C17.2978 13.6657 17.1072 13.7929 16.8975 13.8797L15.4151 14.4938C14.9918 14.6688 14.6554 15.0048 14.4797 15.4278L13.8652 16.9113C13.6899 17.3347 13.3536 17.671 12.9302 17.8464C12.5069 18.0217 12.0312 18.0217 11.6079 17.8464L10.1255 17.2323C9.70218 17.0574 9.2267 17.0578 8.80361 17.2333L7.3202 17.8469C6.8971 18.0219 6.42185 18.0217 5.99886 17.8465C5.57586 17.6713 5.23971 17.3353 5.06423 16.9124L4.4496 15.4285C4.27457 15.0052 3.93861 14.6687 3.51556 14.493L2.03216 13.8786C1.609 13.7033 1.27276 13.3672 1.09734 12.944C0.921926 12.5209 0.921688 12.0455 1.09668 11.6222L1.71069 10.1398C1.88561 9.71643 1.88525 9.24092 1.70969 8.81782L1.09657 7.33329C1.00964 7.12361 0.96488 6.89885 0.964844 6.67187C0.964807 6.44488 1.0095 6.22011 1.09636 6.0104C1.18322 5.80069 1.31055 5.61015 1.47108 5.44967C1.6316 5.28919 1.82217 5.16191 2.0319 5.07512L3.51425 4.46109C3.93718 4.2862 4.27346 3.95065 4.44925 3.52808L5.0637 2.04462C5.23905 1.62126 5.57539 1.28491 5.99873 1.10955C6.42207 0.934188 6.89773 0.934187 7.32107 1.10955L8.80341 1.72358C9.22676 1.8985 9.70225 1.89815 10.1253 1.72258L11.6094 1.1105C12.0327 0.935238 12.5082 0.935274 12.9315 1.1106C13.3547 1.28592 13.691 1.62218 13.8664 2.04543L14.481 3.52933L14.4808 3.52676Z" fill="#49BFCD"/>
+                                <path d="M6.91484 9.47803L8.61484 11.178L12.4398 7.35303M14.4808 3.52676C14.6559 3.95008 14.9918 4.28657 15.4149 4.46224L16.8983 5.07671C17.3216 5.25207 17.658 5.58842 17.8333 6.01178C18.0087 6.43513 18.0087 6.91081 17.8333 7.33416L17.2193 8.81656C17.0439 9.2401 17.0436 9.71626 17.2199 10.1396L17.8328 11.6216C17.9197 11.8312 17.9645 12.056 17.9645 12.283C17.9646 12.51 17.9199 12.7347 17.833 12.9445C17.7462 13.1542 17.6188 13.3447 17.4583 13.5052C17.2978 13.6657 17.1072 13.7929 16.8975 13.8797L15.4151 14.4938C14.9918 14.6688 14.6554 15.0048 14.4797 15.4278L13.8652 16.9113C13.6899 17.3347 13.3536 17.671 12.9302 17.8464C12.5069 18.0217 12.0312 18.0217 11.6079 17.8464L10.1255 17.2323C9.70218 17.0574 9.22669 17.0578 8.80361 17.2333L7.3202 17.8469C6.8971 18.0219 6.42185 18.0217 5.99886 17.8465C5.57586 17.6713 5.23971 17.3353 5.06423 16.9124L4.4496 15.4285C4.27457 15.0052 3.93861 14.6687 3.51556 14.4931L2.03216 13.8786C1.609 13.7033 1.27276 13.3672 1.09734 12.944C0.921926 12.5209 0.921688 12.0455 1.09668 11.6222L1.71069 10.1398C1.88561 9.71643 1.88525 9.24092 1.70969 8.81782L1.09657 7.33329C1.00964 7.12361 0.96488 6.89885 0.964844 6.67187C0.964807 6.44488 1.0095 6.22011 1.09636 6.0104C1.18322 5.80069 1.31055 5.61015 1.47108 5.44967C1.6316 5.28919 1.82217 5.16191 2.0319 5.07512L3.51425 4.46109C3.93718 4.2862 4.27346 3.95065 4.44925 3.52808L5.0637 2.04462C5.23905 1.62126 5.57539 1.28491 5.99873 1.10955C6.42207 0.934188 6.89773 0.934187 7.32107 1.10955L8.80341 1.72358C9.22676 1.8985 9.70225 1.89815 10.1253 1.72258L11.6094 1.1105C12.0327 0.935238 12.5082 0.935274 12.9315 1.1106C13.3547 1.28592 13.691 1.62218 13.8664 2.04543L14.481 3.52933L14.4808 3.52676Z" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
+                              </svg>
+                            {% endif %}
+                          </div>
+                        </div>
+                    </div>
+               </div>
+              {%- endfor -%}
+              {% if carousel_enabled %}
+                  </div>
+                  </slideshows-component>
+              {% endif %}
+
+              <div class="section-button">
+                <a href="{{ section.settings.link }}">{{ section.settings.btn }}</a>
+                <p>{{ section.settings.btn_under }}</p>
+              </div>
+        </div>
+    </div>
+</div>
+</div>
+{%- if request.design_mode -%}
+  <script src="{{ 'slideshow.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Landing Testimonial",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "html",
+      "id": "star",
+      "label": "Star"
+    },
+    {
+      "type": "text",
+      "id": "btn",
+      "label": "Button"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Button Link"
+    },
+    {
+      "type": "text",
+      "id": "btn_under",
+      "label": "Under Text"
+    },
+    {
+      "type": "range",
+      "id": "columns_extra_large",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 3,
+      "label": "Number of columns on Big"
+    },
+    {
+      "type": "range",
+      "id": "columns_large",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 3,
+      "label": "Number of columns on Large"
+    },
+    {
+      "type": "range",
+      "id": "columns_madium",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3,
+      "label": "Number of columns on Madium"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Layout"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "default": "1",
+      "label": "Number of columns on Small",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 Columns"
+        },
+        {
+          "value": "2",
+          "label": "2 Columns"
+        },
+        {
+          "value": "3",
+          "label": "3 Columns"
+        },
+        {
+          "value": "4",
+          "label": "4 Columns"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "center_enabled",
+      "label": "Center Moode Enable",
+      "default": false,
+      "info": "It will be Work on mobile slider where column 1"
+    },
+    {
+      "type": "range",
+      "id": "center_mode_padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 30,
+      "label": "Center Mode Padding"
+    },
+    {
+      "type": "header",
+      "content": "Carousel Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "carousel_enabled",
+      "label": "Carousel Enable",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "arrow_enabled",
+      "label": "Enable Arrow",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "arrow_disabled",
+      "label": "Arrow Disabled In Mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "dot_enabled",
+      "label": "Dot Enable",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay_enabled",
+      "label": "Enable Autoplay",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "autoplay_timeout",
+      "label": "Change Slides Every",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "default": 7,
+      "unit": "s"
+    },
+    {
+        "type": "image_picker",
+        "id": "shape",
+        "label": "Shape"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "default": "#fff",
+      "label": "Text Color"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "default": "#46BECC",
+      "label": "Background Color"
+    }
+  ],
+  "blocks": [
+    {
+        "type": "testimonial",
+        "name": "Testimonial",
+        "settings": [ 
+            {
+                "type": "text",
+                "id": "title",
+                "label": "Title"
+            },
+            {
+                "type": "textarea",
+                "id": "text",
+                "label": "Text"
+            },
+            {
+                "type": "text",
+                "id": "name",
+                "label": "Name"
+            },
+            {
+                "type": "image_picker",
+                "id": "image",
+                "label": "Author"
+            },
+            {
+              "type": "checkbox",
+              "id": "verified",
+              "label": "Verified",
+              "default": true
+            },
+            {
+                "type": "html",
+                "id": "star",
+                "label": "Star"
+            }
+        ]
+    }
+],
+  "presets": [
+    {
+      "name": "Landing Testimonial"
+    }
+  ]
+}
+{% endschema %}

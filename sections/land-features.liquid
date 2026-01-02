@@ -1,0 +1,117 @@
+{{ 'landing-features.css' | asset_url | stylesheet_tag: preload: true }}
+<div class="landing-features section-{{ section.id }}">
+    <div class="container">
+        <div class="shape1">
+            {% if section.settings.shape %}
+                {{ section.settings.shape |  image_url: width: auto |  image_tag  }}
+            {% endif %}
+        </div>
+        <div class="landing-features-wrapper">
+            <div class="section-conetent-area">
+                <h2><span>{{ section.settings.title }}</span> {{ section.settings.title2 }}</h2>
+                <h4>{{ section.settings.subtitle }}</h4>
+                <p>{{ section.settings.info }}</p>
+            </div>
+            <div class="section-image-features">
+                    <div class="feature-image-wrap">
+                        <div class="image-wrap">
+                            {% if section.settings.image %}
+                                {{ section.settings.image |  image_url: width: auto |  image_tag  }}
+                            {% endif %}
+                        </div>
+                        <div class="f-logo">
+                            {% if section.settings.logo %}
+                                {{ section.settings.logo |  image_url: width: auto |  image_tag  }}
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                <div class="features-wrap">
+                    {%- for block in section.blocks -%}
+                        {% liquid
+                            assign text = block.settings.text
+                        %}
+                        <div class="features-item" {{ block.shopify_attributes }}>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewbox="0 0 17 17" fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M8.71399 0.479706C4.37259 0.479706 0.842896 4.0094 0.842896 8.3508C0.842896 12.6922 4.37259 16.2219 8.71399 16.2219C13.0554 16.2219 16.5851 12.6922 16.5851 8.3508C16.5851 4.0094 13.0554 0.479706 8.71399 0.479706Z" fill="#49BFCD"></path>
+                                <path d="M7.16207 11.9387C6.13245 10.936 5.10912 9.92409 4.07635 8.92137C3.96299 8.81098 3.96299 8.627 4.07635 8.51661L5.26341 7.36057C5.37676 7.25018 5.56568 7.25018 5.67904 7.36057L7.37619 9.01337L11.7403 4.76025C11.8568 4.64986 12.0426 4.64986 12.1591 4.76025L13.3493 5.91936C13.4658 6.03281 13.4658 6.21373 13.3493 6.32412L7.5777 11.9387C7.46435 12.0522 7.27858 12.0522 7.16207 11.9387Z" fill="white"></path>
+                            </svg>
+                            {% if text != blank %}
+                                <span>{{text}}</span>
+                            {% endif %}
+                        </div>
+                    {%- endfor -%}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% schema %}
+{
+  "name": "Landing Features",
+  "tag": "section",
+  "class": "landing-features-section",
+  "settings": [
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Title",
+            "default": "Achieve Your Dream Tan"
+        },
+        {
+            "type": "text",
+            "id": "title2",
+            "label": "Title 2",
+            "default": "Achieve Your Dream Tan"
+        },
+        {
+            "type": "textarea",
+            "id": "subtitle",
+            "label": "Sub Title",
+            "default": "Unlock the secret to a flawless"
+        },
+        {
+            "type": "textarea",
+            "id": "info",
+            "label": "Text",
+            "default": "Experience a tanning ritual"
+        },
+        {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image"
+        },
+        {
+            "type": "image_picker",
+            "id": "logo",
+            "label": "Logo"
+        },
+        {
+            "type": "image_picker",
+            "id": "shape",
+            "label": "Shape"
+        }
+  ],
+  "blocks": [
+    {
+        "type": "feature",
+        "name": "Feature",
+        "settings": [ 
+            {
+                "type": "text",
+                "id": "text",
+                "label": "Text",
+                "default": "Enhanced Tan"
+            }
+        ]
+    }
+],
+  "presets": [
+    {
+      "name": "Landing Features"
+    }
+  ]
+}
+{% endschema %}

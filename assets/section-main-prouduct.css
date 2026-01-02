@@ -1,0 +1,393 @@
+
+
+
+
+.shape-picker{
+    text-align: center;
+    padding-left: 5%
+}
+
+.section-featured-product-landing{
+    position: relative;
+    padding-top: 48px;
+    padding-bottom: 41px;
+}
+
+
+.featured-product__container{
+    /* max-width: 670px; */
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.featured-product__inner-flex{
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+}
+
+.featured-prouduct__image-list{
+    margin-bottom: 7px;
+}
+
+
+.featured-product__image-wrap{
+    max-width: 44.5%;
+    flex: 0 0 44.5%;
+}
+
+
+.prouduct__image-wrap {
+    position: relative;
+    padding-bottom: 100%;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+  }
+
+  .prouduct__image-wrap img{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    object-fit: cover;
+    margin: 0;
+    border-radius: 15px;
+  }
+
+ 
+
+  .product__slider-thumb .prouduct__thumbnail-wrap {
+    margin: 0 4px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: 5px;
+  }
+
+  .product__slider-thumb .slick-track{
+    margin-left: 0 !important;
+  }
+
+
+.prouduct__thumbnail-wrap img {
+    margin-bottom: 0;
+    object-fit: cover;
+    border-radius: 5px;
+    max-width: 100%;
+    cursor: pointer;
+}
+
+.prouduct__thumbnail-item.slick-current.slick-active .prouduct__thumbnail-wrap{
+    border: 1px solid #000;
+}
+
+.featured-product__info-wrap{
+    flex: 0 0 51.4%
+}
+
+
+.featured-prouduct__payment-list{
+    display: flex;
+    list-style: none;
+    gap: 5px 10px;
+    padding: 0;
+    margin: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.featured-product__list{
+    list-style: none;
+    padding: 0;
+    margin: 0 0 28px;
+}
+
+
+.featured-product__item{
+    color: #404040;
+font-family: 'Neue Montreal';
+font-size: 12.917px;
+font-style: normal;
+font-weight: 500;
+line-height: 124%; /* 16.017px */
+text-transform: capitalize;
+border-radius: 92.262px;
+border: 1.384px dashed #49BFCD;
+background: #FFF;
+padding: 6px 13px;
+display: flex;
+align-items: center;
+gap: 6px;
+margin-bottom: 8px;
+}
+
+
+
+.btn {
+    border-radius: 24.168px;
+    border: 1px solid #000;
+    background: #F9F287; 
+    padding: 12.084px 69px;
+    justify-content: center;
+    align-items: center;
+    gap: 15.105px;
+    color: #212121;
+    text-align: center;
+    font-family: 'Montserrat';
+    font-size: 15.21px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    text-transform: uppercase;
+    width: 100%;
+    cursor: pointer;
+}
+
+
+.offer_text{
+    color: #000;
+font-family: Neue Montreal;
+font-size: 12px;
+font-style: normal;
+font-weight: 400;
+line-height: normal;
+text-align: center;
+}
+.featured-product__item>span{
+    display: flex;
+}
+
+.featured-product__review{
+    display: flex;
+    align-items: center;
+    color: #212121;
+    font-family: Neue Montreal;
+    font-size: 14.189px;
+    font-style: normal;
+    font-weight: 500;
+    line-height:0;
+    margin-bottom: 17px;
+}
+
+.featured-product__ventor{
+    color: #338993;
+font-family: Neue Montreal;
+font-size: 17.5px;
+font-style: normal;
+font-weight: 700;
+line-height: 106.8%; /* 18.69px */
+margin: 0 0 10px;
+}
+.featured-product__description{
+    color: #2E2E2E;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 12.33px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 15px; /* 121.655% */  
+    margin-bottom: 30px;
+    max-width: 314px;
+}
+
+.featured-product__title{
+    color: #49BFCD;
+font-family: Neue Montreal;
+font-size: 27.5px;
+font-style: normal;
+font-weight: 700;
+line-height: 106.8%;
+margin: 0 0 10px;
+}
+
+.featured-product__donate{
+    border-radius: 2px;
+background: rgba(73, 191, 205, 0.27);
+padding: 6px 15px;
+color: #20595F;
+font-family: Neue Montreal;
+font-size: 12.33px;
+font-style: normal;
+font-weight: 700;
+line-height: normal;
+margin-bottom: 20px;
+}
+
+
+.regular-price{
+    color: #212121;
+font-family: Neue Montreal;
+font-size: 22px;
+font-style: normal;
+font-weight: 700;
+line-height: 105%; /* 23.1px */
+}
+
+.sale-price{
+    color: rgba(21, 44, 70, 0.50);
+font-family: Neue Montreal;
+font-size: 22px;
+font-style: normal;
+font-weight: 300;
+line-height: 105%;
+text-decoration-line: line-through;
+margin-left: 10px;
+}
+
+.featured-product__price-flex{
+    display: flex;
+    gap: 20px;
+    margin-bottom: 26px;
+}
+
+.save-badge{
+border-radius: 11px;
+background: #F8F08C;
+height: 22px;
+color: #212121;
+font-family: Neue Montreal;
+font-size: 12.53px;
+font-style: normal;
+font-weight: 700;
+line-height: 105%; /* 13.157px */
+text-align: center;
+padding: 4px;
+min-width: 131px; 
+text-transform: uppercase;
+}
+
+
+
+.accordion__container {
+    width: 100%;
+   margin-top: 30px;
+  }
+  
+  .accordion__item {
+    border-bottom: 1px solid #C7C7C7;
+    padding: 12px 0;
+  }
+
+  .accordion__item:last-child{
+    border-bottom: 0;
+  }
+
+  .accordion__head {
+    position: relative;
+    cursor: pointer;
+   }
+  
+   .accordion__head::before,
+   .accordion__head::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    background-color: #000;
+    transition: all .3s;
+   }
+  
+   .accordion__head::before {
+    right: 9.6px;
+    width: 3px;
+    height: 12px;
+    margin-top: -7px;
+  }
+  
+  .accordion__head::after {
+    right: 5px;
+    width: 12px;
+    height: 3px;
+    margin-top: -2px;
+  }
+  
+  .accordion__head p {
+    color: #000;
+    font-family: Neue Montreal;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 12.5px; /* 89.286% */
+    margin: 0;
+  }
+  
+  .accordion__content {
+    padding: 15px 0 0;
+    display: none;
+  }
+       
+  
+  .accordion__content  p {
+
+
+    margin: 0;
+    color: #152c46;
+    font-family: Neue Montreal;
+    font-size: 11.984px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+    font-style: normal;
+    font-style: normal;
+    margin: 0;
+  }
+
+  .accordion__content ul{
+    padding: 0 0 0 16px;
+  }
+
+  .accordion__content li{
+    margin: 0;
+    color: #152c46;
+    font-family: Neue Montreal;
+    font-size: 11.984px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+    font-style: normal;
+    font-style: normal;
+    margin: 0;
+  }
+
+
+  .accordion__head.active::before {
+      transform: rotate(90deg);
+  }
+
+  .accordion__container-desktop{
+    display: block;
+}
+.accordion__container-mobile{
+    display: none;
+}
+  @media screen and (max-width: 768px) {
+    .featured-product__container {
+        padding: 0 20px;
+    }
+    .featured-product__inner-flex {
+        justify-content: center;
+        flex-direction: column;
+    }
+    .featured-product__image-wrap {
+        max-width: 100%;
+        flex: 0 0 100%;
+    }
+
+    .featured-product__info-wrap {
+        flex: 0 0 100%;
+        margin-top: 20px;
+    }
+
+    .accordion__container-desktop{
+        display: none;
+    }
+
+    .accordion__container-mobile{
+        display: block;
+        margin-top: 30px;
+    }
+
+  .featured-product__review svg{
+    max-width: 75px;
+  }
+
+  }

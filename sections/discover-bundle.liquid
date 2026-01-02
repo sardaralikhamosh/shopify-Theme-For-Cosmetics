@@ -1,0 +1,245 @@
+
+{{ 'discover-bundle-section.css' | asset_url | stylesheet_tag }}
+
+
+<section class="discover-bundle-section">
+             <div class="shape">
+              {% if section.settings.shape %}
+                {{ section.settings.shape |  image_url: width: auto |  image_tag  }}
+              {% endif %}
+            </div>
+                   
+
+
+  <div class="discover-bundle__container">
+
+    <div class="discover-bundle__header">
+        {% if section.settings.heading != blank %}
+            <h2 class="discover-bundle__heading">{{section.settings.heading }}</h2>
+        {% endif %}
+
+
+        <div class="discover-bundle__mobile-img">
+            {% if section.settings.image != blank %}
+                <img src="{{section.settings.image | img_url: "master"}}" alt="{{section.settings.image.alt }}">
+              {% endif %}
+       </div>
+
+
+        {% if section.settings.text != blank %}
+            {{ section.settings.text }}
+        {% endif %}
+    </div>
+
+    <div class="discover-bundle__flex-column">
+
+        {%- for block in section.blocks -%}
+            {% case block.type %}
+                {% when 'discover' %}
+
+        <div class="column-one" {{ block.shopify_attributes }}>
+
+            <div class="bundle-blox">
+            
+                <div class="bundle-blox__img-wrap">
+                      {% if block.settings.image != blank %}
+                        <img src="{{block.settings.image | img_url: "master"}}" alt="{{block.settings.image.alt }}">
+                      {% else %}
+                        {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                      {% endif %}
+                </div>
+
+                <div class="bundle-blox__info-box">
+                    {% if block.settings.heading != blank %}
+                        <div class="infor-box__header">
+                            <span class="infor-box__count">{{ forloop.index | append: '.'}}</span>
+                            <span class="infor-box__heading">{{block.settings.heading}} <span>{{block.settings.heading2}}</span></span>
+                        </div>
+                    {% endif %}
+                        <div class="infor-box__content">
+                            {% if block.settings.text != blank %}
+                                {{block.settings.text}}
+                              {% endif %}
+                        </div>
+                
+                </div>
+
+            </div>
+        
+        </div>
+
+        {% when 'free_gift' %}
+
+            <div class="column-two" {{ block.shopify_attributes }}>
+
+                {% if block.settings.free_gift_text  %}
+
+                <div class="free-gift-text">
+                    <h3>{{block.settings.free_gift_text }}</h3>
+                </div>
+
+            {% endif %}
+
+            {% if block.settings.heading != blank %}
+                <div class="infor-box__header">
+                    <span class="infor-box__heading">{{block.settings.heading}}</span>
+                </div>
+            {% endif %}
+                <div class="bundle-blox__free">
+                
+                    <div class="free-blox__img-wrap">
+                        {% if block.settings.image != blank %}
+                            <img src="{{block.settings.image | img_url: "master"}}" alt="{{block.settings.image.alt }}">
+                          {% else %}
+                            {{ 'image' | placeholder_svg_tag: 'placeholder-svg hero-placeholder' }}
+                          {% endif %}
+                    </div>
+    
+                    <div class="free-blox__info-box">
+                       
+                            <div class="infor-box__content">
+                                {% if block.settings.text != blank %}
+                                    {{block.settings.text}}
+                                  {% endif %}
+                            </div>
+                    
+                    </div>
+    
+                </div>
+            
+            </div>
+
+
+        {%endcase %}
+    {% endfor %}
+    
+    </div>
+
+    {% if section.settings.button_label  %}
+    <div class="bundle-button-wrap">
+        <a href="{{section.settings.button_url }}" class="bundle__btn">{{section.settings.button_label }}</a>
+       {% if section.settings.shipping_text != blank %}
+        <div class="shipping-text">
+            {{section.settings.shipping_text }}
+        </div>
+    {% endif %}
+    </div>
+{% endif %}
+    
+  </div>
+
+</section>
+
+{% schema %}
+{
+  "name": "Discover Bundle",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Image Mobile"
+      },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default" : "Discover the ALOESUN® Bundle",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "default": "<p>This Complete Organic Tanning Bundle Includes:</p>",
+      "label": "Text"
+    },
+    {
+        "type": "text",
+        "id": "button_label",
+        "label": "Button Label",
+        "default" : "UNLOCK OFFER"
+      },
+      {
+        "type": "url",
+        "id": "button_url",
+        "label": "Button Link"
+      },
+      {
+        "type": "richtext",
+        "id": "shipping_text",
+        "default" : "<p>Limited Time Offer & Free Shipping on Orders $49+ </p>",
+        "label": "Shipping Text"
+      },
+      {
+          "type": "image_picker",
+          "id": "shape",
+          "label": "Shape"
+      }
+  ],
+  "blocks": [
+    {
+      "type": "discover",
+      "name": "Discover",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "default" : "Sun Gummies",
+          "label": "heading"
+        },
+        {
+          "type": "text",
+          "id": "heading2",
+          "default" : "Gummies",
+          "label": "heading 2"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default" : "<p>Prepares your skin for sun exposure and offers protection against UV damage, boosts immunity, reduces wrinkles, hydrates skin.</p>"
+        }
+      ]
+    },
+    {
+      "type": "free_gift",
+      "name": "Free Gift",
+      "settings": [
+        {
+          "type": "text",
+          "id": "free_gift_text",
+          "label": "FREE GIFT"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+            "type": "text",
+            "id": "heading",
+            "default" : "BEACH BAG",
+            "label": "Heading"
+          },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default" : "<p>Prepares your skin for sun exposure and offers protection against UV damage, boosts immunity, reduces wrinkles, hydrates skin.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Discover Bundle"
+    }
+  ]
+}
+{% endschema %}

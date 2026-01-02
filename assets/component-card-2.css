@@ -1,0 +1,124 @@
+.product-card-nav .product-card-item,
+.card-product-2 {
+    width: 100%;
+}
+.card-product-2 * {
+    font-family: 'Neue Montreal';
+}
+.card-product-2 .card__inner {
+    background: transparent;
+}
+.card-product-2 .card {
+    text-align: left;
+}
+.card-product-2 .card--card, 
+.card-product-2 .card--standard .card__inner {
+    border-radius: 10px;
+    border: 1px solid #000;
+    overflow: hidden;
+    background-color: #fff;
+}
+.card-product-2 .card:hover .media.media--hover-effect>img:first-child:only-child, 
+.card-product-2 .card-wrapper:hover .media.media--hover-effect>img:first-child:only-child {
+    transform: scale(1);
+}
+.card-title-price {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 5px;
+}
+.card-product-2 .card__heading a {
+    color: #49BFCD;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 120%;
+    text-transform: capitalize;
+    letter-spacing: normal;
+}
+.card-product-2 .card-price-2 * {
+    color: #1B1B1B;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 108.1%;
+}
+.card-product-2 .card-description * {
+    color: #000;
+    font-size: 9.71px;
+    font-weight: 400;
+    line-height: 124%;
+    margin: 0;
+}
+.card-product-2 .card-features-text {
+    color: #000;
+    font-size: 9px;
+    font-weight: 500;
+    line-height: 124%;
+}
+.card-product-2 .yotpo-sr-bottom-line-summary {
+    display: flex !important;
+    flex-direction: row !important;
+}
+.card-features-item {
+    display: flex;
+    align-items: center;
+    gap: 4.67px;
+    margin-top: 6.57px;
+}
+.card-product-rating,
+.card-features {
+    line-height: 1;
+}
+.card-product-2 .yotpo-sr-bottom-line-summary .yotpo-sr-bottom-line-text {
+    color: #1B1B1B !important;
+    font-size: 7px !important;
+    font-weight: 500 !important;
+    line-height: 108.1% !important;
+}
+.card-product-rating svg {
+    width: auto;
+    height: 7.35px;
+}
+.card-description {
+    margin-top: 5px;
+}
+.card-features {
+    margin-top: 10px;
+}
+.card-product-2 .card__content {
+    display: flex;
+    padding: 0;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 11.62px;
+}
+.card-product-2 .card__information {
+    padding-bottom: 0;
+    padding-top: 4px;
+    padding-right: 9px;
+    padding-left: 9px;
+}
+.card-product-2 .card__heading a:after {
+    display: none;
+}
+.quick_add_btn {
+    font-family: 'Montserrat', sans-serif !important;
+    color: #000;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 108.1%;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    width: 100%;
+    border-radius: 0;
+    border: none;
+    background: #F9F287;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top: 1px solid #000;
+    cursor: pointer;
+}

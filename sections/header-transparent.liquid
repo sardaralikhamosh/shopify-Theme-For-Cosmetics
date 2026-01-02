@@ -1,0 +1,67 @@
+{{ 'header-transparent.css' | asset_url | stylesheet_tag: preload: true }}
+{%- if localization.available_countries.size > 1 -%}
+  {{ 'component-localization-form.css' | asset_url | stylesheet_tag: preload: true }}
+  <script src="{{ 'localization-form.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+<div class="header-transparent">
+    <div class="container">
+        <div class="header-content-wrapper">
+            <div class="logo-area">
+            <a href="{{ section.settings.url }}">
+              {% if section.settings.logo %}
+                {{ section.settings.logo |  image_url: width: auto |  image_tag  }}
+            {% endif %}
+            </a>
+            </div>
+            <div class="button-area header__icons--localization header__localization">
+               <div class="desktop-localization-wrapper">
+                  {%- if localization.available_countries.size > 1 -%}
+                    <localization-form class="small-hide medium-hide">
+                      {%- form 'localization', id: 'HeaderCountryForm', class: 'localization-form' -%}
+                        <div class="no-js-hidden">
+                          <h2 class="visually-hidden" id="HeaderCountryLabel">{{ 'localization.country_label' | t }}</h2>
+                          {%- render 'country-localization', localPosition: 'HeaderCountry' -%}
+                        </div>
+                      {%- endform -%}
+                    </localization-form>
+                  {% endif %}
+                </div>
+                <a href="{{ section.settings.url }}" class="header-button">{{ section.settings.btn }}</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header Transparent",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "text",
+      "id": "btn",
+      "label": "Button"
+    },
+    {
+      "type": "url",
+      "id": "url",
+      "label": "Button Link"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "default": "#135A5F",
+      "label": "Background Color"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Header Transparent"
+    }
+  ]
+}
+{% endschema %}

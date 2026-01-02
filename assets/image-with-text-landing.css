@@ -1,0 +1,88 @@
+.image-with-text-landing-wrap{
+    position: relative;
+    background: rgba(236, 223, 189, 0.09);
+    padding: 40px 0 60px;
+}
+
+.image-common-wrap {
+    max-width: 670px;
+    margin: 0 auto;
+    display: flex;
+    align-items: start;
+    gap: 30px;
+}
+
+.heading-text h2{
+    color: #49BFCD;
+font-family: 'Neue Montreal';
+font-size: 23.7px;
+font-style: normal;
+font-weight: 700;
+line-height: normal;
+text-transform: uppercase;
+margin: 0 0 26px;
+}
+
+.heading-text em{
+    color: #348993;
+    font-family: 'Neue Montreal';
+    font-size: 23.7px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    text-transform: uppercase;
+}
+
+.image-text-wrap{
+    color: #323232;
+font-family: 'Neue Montreal';
+font-size: 15px;
+font-style: normal;
+font-weight: 400;
+line-height: normal;
+}
+
+.feature-list{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    justify-content: center;
+}
+
+.feature-list li{
+    border-radius: 92.262px;
+    border: 1.384px dashed #49BFCD;
+    background: #FFF;
+    padding: 6px 13px;
+    flex: 0 0 47%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.feature-list li span{
+    color: #404040;
+font-family: 'Neue Montreal';
+font-size: 11px;
+font-style: normal;
+font-weight: 500;
+line-height: 124%; /* 16.017px */
+text-transform: uppercase;
+white-space: nowrap;
+}
+
+
+.image-wrap{
+    text-align: center;
+}
+
+
+@media screen and (max-width: 750px) {
+    .image-common-wrap {
+        flex-direction: column;
+        padding: 0 15px;
+    }
+}

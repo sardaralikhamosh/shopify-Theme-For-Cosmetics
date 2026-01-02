@@ -1,0 +1,84 @@
+.landing-donate-feature .container {
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+.landing-donate-feature {
+  position: relative;
+}
+.landing-donate-feature .shapes {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%);
+  top: -7%;
+}
+@media only screen and (max-width: 750px) {
+  .landing-donate-feature .shapes {
+    top: 3%;
+    transform: translate(-80%);
+  }
+  .landing-donate-feature .shapes  img{
+      width: 165%;
+      height: auto;
+  }
+}
+
+.landing-donate-warp {
+  position: relative;
+}
+
+.land-donate-feature {
+  max-width: 460px;
+  padding: 30px 0;
+}
+@media only screen and (max-width: 750px) {
+  .land-donate-feature {
+    max-width: 290px;
+    padding: 40px 35px;
+  }
+}
+
+.landing-donate-warp .land-donate-feature h2 {
+  margin: 0 0 15px;
+  color: #FFF;
+  font-family: Neue Montreal;
+  font-size: 21.07px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  text-transform: uppercase;
+}
+
+.landing-donate-warp .land-donate-feature p {
+  margin: 0;
+  color: #FFF;
+  font-family: Neue Montreal;
+  font-size: 14.83px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 137.2%;
+}
+
+.landing-donate-warp .land-donate-feature p strong {
+  font-weight: 700;
+}
+
+.land-dontate-feature-image {
+  position: absolute;
+  right: 0;
+  top: -30px;
+}
+.land-dontate-feature-image img {
+  width: 66px;
+  height: 190px;
+}
+@media only screen and (max-width: 750px) {
+  .land-dontate-feature-image img {
+    width: 110px;
+    height: 320px;
+  }
+  .landing-donate-warp .land-donate-feature p{
+    max-width: 197px;
+  }
+
+}/*# sourceMappingURL=landing-donate-feature.css.map */

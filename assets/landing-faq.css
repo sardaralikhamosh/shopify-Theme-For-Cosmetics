@@ -1,0 +1,114 @@
+.landing-faq {
+  padding: 80px 0;
+  position: relative;
+  overflow: hidden;
+}
+.landing-faq .container {
+  max-width: 525px;
+  margin: 0 auto;
+  position: relative;
+}
+@media only screen and (max-width: 750px) {
+  .landing-faq .container {
+    padding: 0 20px;
+  }
+  .landing-faq {
+    padding: 40px 0;
+  }
+}
+.landing-faq .section-title-area {
+  text-align: center;
+}
+@media only screen and (max-width: 750px) {
+  .landing-faq .section-title-area {
+    text-align: left;
+  }
+}
+.landing-faq .section-title-area h2 {
+  color: #338993;
+  font-family: Neue Montreal;
+  font-size: 30px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 105%;
+  margin: 0 0 15px;
+}
+.landing-faq .section-title-area h2 span {
+  color: #49BFCD;
+}
+.landing-faq .section-title-area p {
+  margin: 0 0 30px;
+  color: #222;
+  font-family: Neue Montreal;
+  font-size: 17px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 117.1%;
+  /* 19.907px */
+}
+
+.faq-item-card {
+  overflow: hidden;
+  margin-bottom: 20px;
+  border: 2px solid #49BFCD;
+  background: #FFF;
+  transition: max-height 400ms ease-out;
+  max-height: 65px;
+  border-radius: 5px;
+}
+.faq-item-card .faq-title {
+  padding: 15px 40px;
+  border-radius: 5px;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 5px;
+}
+@media only screen and (max-width: 750px) {
+  .faq-item-card .faq-title {
+    padding: 10px 12px;
+  }
+}
+.faq-item-card .faq-title h3 {
+  margin: 0;
+  color: #2E2E2E;
+  font-family: Neue Montreal;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 117.1%;
+  /* 15.223px */
+  text-transform: capitalize;
+}
+@media only screen and (max-width: 750px) {
+  .faq-item-card .faq-title h3 {
+    max-width: 250px;
+  }
+}
+.faq-item-card .faq-title .icon {
+  transition: transform 0.3s ease-out;
+}
+.faq-item-card .faq-info {
+  margin: 0;
+  color: #152C46;
+  font-family: Neue Montreal;
+  font-size: 11.984px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 120%;
+  padding: 0 40px 15px;
+}
+@media only screen and (max-width: 750px) {
+  .faq-item-card .faq-info {
+    padding: 0 10px 12px;
+  }
+}
+.faq-item-card[open] {
+  max-height: 120px;
+}
+.faq-item-card[open] summary .icon {
+  transform: rotate(-180deg);
+}/*# sourceMappingURL=landing-faq.css.map */

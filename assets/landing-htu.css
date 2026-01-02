@@ -1,0 +1,257 @@
+.landing-htu {
+  padding: 50px 0 70px;
+  position: relative;
+  overflow: hidden;
+}
+.landing-htu .container {
+  max-width: 1135px;
+  margin: 0 auto;
+  position: relative;
+}
+@media only screen and (max-width: 750px) {
+  .landing-htu .container {
+    padding: 0 29px 0 42px;
+  }
+  .landing-htu {
+    padding: 50px 0 50px;
+  }
+}
+.landing-htu .section-title-area {
+  max-width: 550px;
+  margin: 0 auto 45px;
+}
+.howtouse-item-card .howtouse-info {
+  max-width: 192px;
+}
+.landing-htu .section-title-area h2 {
+  margin: 20px 0 0;
+  color: #49BFCD;
+  text-align: center;
+  font-family: Neue Montreal;
+  font-size: 42.414px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 137.2%;
+}
+.landing-htu .section-title-area p {
+  margin: 10px 0 0;
+  color: #000;
+  text-align: center;
+  font-family: Neue Montreal;
+  font-size: 20.83px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 137.2%;
+}
+.landing-htu .section-title-area p strong {
+  color: #49BFCD;
+  font-weight: 700;
+}
+.landing-htu .shape {
+  position: absolute;
+  right: 15%;
+  top: 0;
+}
+@media only screen and (max-width: 750px) {
+  .landing-htu .shape {
+    right: -50%;
+  }
+  .landing-htu .section-title-area h2 {
+    font-size: 58px;
+    margin: 0;
+  }
+  .howtouse-item-card .howtouse-info p {
+    font-size: 13px;
+  }
+}
+
+.howtouse-slider-wrapper {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  -moz-column-gap: 24px;
+       column-gap: 24px;
+}
+.howtouse-slider-wrapper:before {
+  position: absolute;
+  content: "";
+  left: 75px;
+  top: 26px;
+  height: 1px;
+  width: 80%;
+  border: 1px dotted #152C46;
+  z-index: 1;
+}
+@media only screen and (max-width: 750px) {
+  .howtouse-slider-wrapper:before {
+    left: 30px;
+    top: 36px;
+    height: 80%;
+    width: 1px;
+  }
+}
+@media only screen and (max-width: 750px) {
+  .howtouse-slider-wrapper {
+    grid-template-columns: repeat(1, 1fr);
+    row-gap: 26px;
+  }
+}
+
+.howtouse-item-card {
+  margin-bottom: 15px;
+}
+.howtouse-item-card .howtouse-title .image-wrap {
+  position: absolute;
+}
+.howtouse-item-card:nth-child(1) .howtouse-title .image-wrap {
+  right: 80px;
+  top: -8px;
+}
+.howtouse-item-card:nth-child(3) .howtouse-title .image-wrap {
+  right: 24px;
+  top: -30px;
+}
+.howtouse-item-card:nth-child(4) .howtouse-title .image-wrap {
+  right: 10px;
+  top: -25px;
+}
+.howtouse-item-card:nth-child(5) .howtouse-title .image-wrap {
+  right: 45px;
+  top: 0px;
+}
+
+@media only screen and (max-width: 750px) {
+  .howtouse-item-card {
+    display: flex;
+    gap: 20px;
+  }
+
+  .howtouse--text-wrap{
+    flex: 0 0 221px;
+  }
+
+
+}
+.howtouse-item-card .howtouse-count {
+  position: relative;
+  z-index: 2;
+  width: 52.543px;
+  height: 52.543px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #F9F287;
+  color: #49BFCD;
+  font-family: Open Sans;
+  font-size: 27.654px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 120%;
+  /* 33.185px */
+  text-transform: capitalize;
+  margin-bottom: 10px;
+  margin-left: 35px;
+  margin-right: auto;
+}
+@media only screen and (max-width: 750px) {
+
+  .howtouse-item-card .howtouse-count {
+    align-self: center;
+    width: 57px;
+    height: 57px;
+    display: flex;
+    margin: 0;
+    top: -30px;
+    flex: 0 0 57px;
+}
+.landing-htu .section-title-area {
+  max-width: 290px;
+}
+}
+.howtouse-item-card .howtouse-title {
+  position: relative;
+  position: relative;
+  display: flex;
+  align-items: end;
+  gap: 10px
+}
+.howtouse-item-card .howtouse-title h3 {
+  margin: 0 0 8px;
+  color: #152C46;
+  font-family: Neue Montreal;
+  font-size: 19.28px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 120%;
+  /* 24.336px */
+  text-transform: capitalize;
+}
+@media only screen and (max-width: 750px) {
+  .howtouse-item-card .howtouse-title h3 {
+    max-width: 90%;
+    font-size: 22px;
+  }
+}
+
+
+@media only screen and (max-width: 750px) {
+  .howtouse-item-card .howtouse-title {
+    grid-column: 2/span 1;
+  }
+}
+@media only screen and (max-width: 750px) {
+  .howtouse-item-card .howtouse-info {
+    grid-column: 2/span 1;
+    max-width: 210px;
+  }
+}
+.howtouse-item-card .howtouse-info p {
+  margin: 0;
+  color: #152C46;
+  font-family: Neue Montreal;
+  font-size: 11.984px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 120%;
+  /* 14.38px */
+}
+@media only screen and (max-width: 750px) {
+.howtouse-item-card .howtouse-info p {
+  font-size: 13px;
+}
+.howtouse-item-card:nth-child(2) .howtouse-count{
+  top: -15px;
+}
+.howtouse-item-card:nth-child(3) .howtouse-count{
+  top: -15px;
+}
+.howtouse-item-card:nth-child(4) .howtouse-count{
+  top: -15px;
+}
+.howtouse-item-card:nth-child(4) .howtouse-count{
+  top: -15px;
+}
+.howtouse-item-card:nth-child(5) .howtouse-count{
+  top: -45px;
+}
+.howtouse-item-card:nth-child(1) .howtouse-title .image-wrap {
+  right: 80px;
+  top: -8px;
+}
+.howtouse-item-card:nth-child(3) .howtouse-title .image-wrap {
+  right: 24px;
+  top: -30px;
+}
+.howtouse-item-card:nth-child(4) .howtouse-title .image-wrap {
+  right: 10px;
+  top: -25px;
+}
+.howtouse-item-card:nth-child(5) .howtouse-title .image-wrap {
+  right: 45px;
+  top: 0px;
+}
+.howtouse-item-card:nth-child(4) .howtouse-info {
+  max-width: 208px;
+}
+}

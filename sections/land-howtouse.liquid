@@ -1,0 +1,88 @@
+{{ 'landing-htu.css' | asset_url | stylesheet_tag: preload: true }}
+
+<div class="landing-htu section-{{ section.id }}">
+    <div class="shape">
+        {% if section.settings.shape %}
+        {{ section.settings.shape |  image_url: width: auto |  image_tag  }}
+        {% endif %}
+    </div>
+    <div class="container">
+        <div class="landing-htu-wrapper">
+            <div class="section-title-area">
+              <h2>{{ section.settings.title }}</h2>
+              <p>{{ section.settings.text }}</p>
+            </div>
+            <div class="howtouse-slider-wrapper">
+                {%- for block in section.blocks -%}
+                    <div class="howtouse-item-card" {{ block.shopify_attributes }}>
+                        <span class="howtouse-count">{{ forloop.index }}.</span>
+                        
+                        <div class="howtouse--text-wrap">
+                        <div class="howtouse-title">
+                            <h3>{{ block.settings.title }}</h3>
+                            <div class="image-wrap">
+                                {% if block.settings.image %}
+                                    {{ block.settings.image |  image_url: width: auto |  image_tag  }}
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="howtouse-info">
+                            <p>{{ block.settings.text }}</p>
+                        </div>
+                    </div>
+                    </div>
+                {%- endfor -%}
+               </div>
+        </div>
+    </div>
+</div>
+{% schema %}
+{
+  "name": "Landing How To Use",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+        "type": "image_picker",
+        "id": "shape",
+        "label": "Shape"
+    }
+  ],
+  "blocks": [
+    {
+        "type": "howtouse",
+        "name": "howtouse",
+        "settings": [ 
+            {
+                "type": "textarea",
+                "id": "title",
+                "label": "Title"
+            },
+            {
+                "type": "textarea",
+                "id": "text",
+                "label": "Text"
+            },
+            {
+                "type": "image_picker",
+                "id": "image",
+                "label": "Image"
+            }
+        ]
+    }
+],
+  "presets": [
+    {
+      "name": "Landing How To Use"
+    }
+  ]
+}
+{% endschema %}

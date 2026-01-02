@@ -1,0 +1,286 @@
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'component-card-2.css' | asset_url | stylesheet_tag }}
+{{ 'new-product-list.css' | asset_url | stylesheet_tag }}
+
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  .section-{{ section.id }}-padding .section-heading {
+    color: {{ section.settings.color_heading }};
+  }
+  .section-{{ section.id }}-padding .section-heading span {
+    color: {{ section.settings.color_heading2 }};
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="isolate">
+  <div class="new-product-lists section-{{ section.id }}-padding">
+    <div class="page-width">
+        {% if section.settings.subheading != blank or section.settings.heading != blank %}
+            <div class="section-header center">
+                {% if section.settings.subheading != blank %}
+                    <p class="section-subheading">{{ section.settings.subheading }}</p>                
+                {% endif %}
+
+                {% if section.settings.heading != blank %}
+                  {% liquid 
+                     assign heading = section.settings.heading
+                     assign highlight_phrases = section.settings.highlight_phrases | split: ';'
+                     for highlight_phrase in highlight_phrases
+                       assign highlight_phrase_strip = highlight_phrase | strip
+                       assign highlight_phrase_markup = '<span>' | append: highlight_phrase_strip | append: '</span>'
+                       assign heading = heading | replace: highlight_phrase_strip, highlight_phrase_markup
+                     endfor
+                  %}
+                    <h2 class="section-heading">
+                      {{ heading }}
+                    </h2>                
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <div class="new-product-card-wrapper">
+            <ul class="product-card-nav list-unstyled">
+                {% for block in section.blocks %}
+                    {% case block.type %}
+                        {% when 'product' %}
+                            {% liquid
+                               assign product = block.settings.product
+                               assign image = block.settings.image
+                               assign title = block.settings.title
+                               assign text = block.settings.text
+                               assign features = block.settings.features | newline_to_br
+                            %}
+
+                            <li class="product-card-item" {{ block.shopify_attributes }}>
+                                {% render 'card-product-2',
+                                    card_product: product,
+                                    image: image,
+                                    title: title,
+                                    description: text,
+                                    features: features,
+                                    media_aspect_ratio: section.settings.image_ratio,
+                                    show_rating: section.settings.show_rating,
+                                    show_quick_add: section.settings.enable_quick_add,
+                                    section_id: section.id,
+                                    section: section
+                                %}
+                            </li>
+                    {% endcase %}
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "New Product Lists",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "accent-1",
+          "label": "t:sections.all.colors.accent_1.label"
+        },
+        {
+          "value": "accent-2",
+          "label": "t:sections.all.colors.accent_2.label"
+        },
+        {
+          "value": "background-1",
+          "label": "t:sections.all.colors.background_1.label"
+        },
+        {
+          "value": "background-2",
+          "label": "t:sections.all.colors.background_2.label"
+        },
+        {
+          "value": "inverse",
+          "label": "t:sections.all.colors.inverse.label"
+        }
+      ],
+      "default": "background-1",
+      "label": "t:sections.all.colors.label",
+      "info": "t:sections.all.colors.has_cards_info"
+    },
+    {
+        "type": "textarea",
+        "id": "subheading",
+        "label": "Subheading",
+        "default": "Only Need Part of the Set?"
+    },
+    {
+        "type": "textarea",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Pick Your Must-Haves!"
+    },
+    {
+        "type": "textarea",
+        "id": "highlight_phrases",
+        "label": "Secondary heading",
+        "default": "Must-Haves!"
+    },
+    {
+        "type": "color",
+        "id": "color_heading",
+        "label": "Heading color",
+        "default": "#338993"
+    },
+    {
+        "type": "color",
+        "id": "color_heading2",
+        "label": "Secondary heading color",
+        "default": "#49BFCD"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:sections.featured-collection.settings.image_ratio.options__1.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.featured-collection.settings.image_ratio.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.featured-collection.settings.image_ratio.options__3.label"
+        }
+      ],
+      "default": "adapt",
+      "label": "t:sections.featured-collection.settings.image_ratio.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "default": true,
+      "label": "t:sections.featured-collection.settings.show_rating.label",
+      "info": "t:sections.featured-collection.settings.show_rating.info"
+    },    
+    {
+      "type": "checkbox",
+      "id": "enable_quick_add",
+      "default": true,
+      "label": "t:sections.featured-collection.settings.enable_quick_buy.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    { 
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+        "type": "product",
+        "name": "product",
+        "limit": 4,
+        "settings": [
+            {
+                "type": "product",
+                "id": "product",
+                "label": "Product"
+            },
+            {
+                "type": "text",
+                "id": "title",
+                "label": "Custom title",
+                "info": "Custom title will replace product's default title."
+            },
+            {
+                "type": "richtext",
+                "id": "text",
+                "label": "Description",
+                "info": "Don't want? Keep blank."
+            },
+            {
+                "type": "textarea",
+                "id": "features",
+                "label": "Features",
+                "info": "Add multiple features by pressing enter"
+            }
+            
+        ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "New Product Lists",
+      "blocks": [
+        {
+            "type": "product",
+            "settings": {
+                "title": "Sun  Gummies",
+                "text": "<p>Prepares your skin for sun exposure and offers protection against UV damage, boosts immunity, reduces wrinkles, hydrates skin.</p>",
+                "features": "Hydrates Skin\nUV Protection"
+            } 
+        },
+        {
+            "type": "product",
+            "settings": {
+                "title": "Coconut Tanning Oil",
+                "text": "<p>This luxurious oil, rich in organic coconut & organic lavender, enhances tan color while deeply moisturising your skin.</p>",
+                "features": "Increases Rate of Tanning\nDeeply Moisturizing"
+            } 
+        },
+        {
+            "type": "product",
+            "settings": {
+                "title": "Ocean Spray",
+                "text": "<p>Enriched with minerals from the world's cleanest oceans. It provides an natural-looking glow, while the ocean minerals nourish your skin.</p>",
+                "features": "Ideal for Tanning Face\n100% Natural Ocean Water"
+            } 
+        },
+        {
+            "type": "product",
+            "settings": {
+                "title": "Aftersun Spray",
+                "text": "<p>This soothing spray hydrates and calms your skin, ensuring a refreshing and rejuvenating post-sun experience.</p>",
+                "features": "Hydrating & Soothing\nRefreshing Finish"
+            } 
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

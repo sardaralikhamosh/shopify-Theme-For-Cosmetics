@@ -1,0 +1,334 @@
+{{ 'landing-reason.css' | asset_url | stylesheet_tag: preload: true }}
+{{ 'component-slick-arrows.css' | asset_url | stylesheet_tag: preload: true }}
+{{ 'component-slider.css' | asset_url | stylesheet_tag: preload: true }}
+{{ 'component-slideshow.css' | asset_url | stylesheet_tag: preload: true }}
+
+{%- liquid
+assign columns_extra_large = section.settings.columns_extra_large
+  assign columns_large = section.settings.columns_large
+  assign columns_madium = section.settings.columns_madium
+  assign columns_mobile = section.settings.columns_mobile
+
+  assign center_enabled = section.settings.center_enabled
+  assign center_mode_padding = section.settings.center_mode_padding
+  assign image_ratio = section.settings.image_ratio
+  if image_ratio == "adapt"
+
+   assign image_ratio = true
+  else
+    assign image_ratio = false
+  endif
+
+  if center_enabled and columns_mobile == '1'
+  assign center_mode_on = true 
+  assign centerMode = 'center-mode'
+else
+  assign center_mode_on = false 
+  assign center_mode_padding = '0'
+endif
+
+  assign carousel_enabled = section.settings.carousel_enabled
+  assign dot_enabled = section.settings.dot_enabled
+  assign arrow_enabled = section.settings.arrow_enabled
+  assign arrow_position = section.settings.arrow_position
+  assign autoplay = section.settings.autoplay_enabled
+  assign autoplay_timeout = section.settings.autoplay_timeout | times: 1000.0
+  assign arrow_disabled = section.settings.arrow_disabled 
+  assign arrow_mobile = false
+ if arrow_disabled 
+ assign arrow_mobile = true
+ endif 
+-%}
+{% capture data_slick %}
+  
+  data-slick='{
+    "dots": {{ dot_enabled }}, 
+    "autoplay": {{ autoplay }}, 
+    "infinite": false, 
+    "slidesToShow": {{columns_extra_large}}, 
+    "slidesToScroll": 1, 
+    "fade": false,
+    "cssEase": "linear", 
+    "centerMode": false,
+    "arrows": {{arrow_enabled}}, 
+    "autoplaySpeed": {{ autoplay_timeout }}, 
+    "pauseOnHover": false,
+    "spaceBetween": 35,
+    "adaptiveHeight": {{image_ratio}},
+    "responsive": [
+      {
+        "breakpoint": 1200,
+        "settings": {
+          "centerMode": false,
+          "slidesToShow":{{columns_large}}
+        }
+      },
+        {
+          "breakpoint": 1024,
+          "settings": {
+            "centerMode": false,
+            "slidesToShow":{{columns_madium}}
+          }
+        },
+        {
+          "breakpoint": 767,
+          "settings": {
+            "arrows": {{arrow_mobile}}, 
+            "centerMode": {{center_mode_on}},
+            "slidesToShow":{{columns_mobile}}
+          }
+        }
+      ]
+    }'
+{% endcapture %}
+
+<div class="landing-reason section-{{ section.id }}">
+  <div class="shape">
+    {% if section.settings.shape %}
+      {{ section.settings.shape |  image_url: width: auto |  image_tag  }}
+    {% endif %}
+  </div>
+    <div class="container">
+        <div class="landing-reason-wrapper">
+            <div class="section-title-area">
+              <h2>{{ section.settings.title }}</h2>
+              <p>{{ section.settings.text }}</p>
+            </div>
+            <div class="reason-slider-wrapper">
+            {% if carousel_enabled %}
+              <slideshows-component>
+              <div
+                  class="reason-slider slick {{centerMode}} {{arrow_position}} {{arrow__postion}}"
+                  id="Slider-{{ section.id }}"
+                  {{data_slick}}
+                  style="--center-padding:{{center_mode_padding | append:"px"}}"
+              >
+              {% endif %}
+            {%- for block in section.blocks -%}
+               <div 
+               class="reason-item-wrap" 
+               {{ block.shopify_attributes }}
+               {% if carousel_enabled %}
+                id="slideshow_slide_{{ block.id }}"
+              {% endif %}
+               >
+                    <div class="reason-item-card">
+                        <span class="reason-count">
+                          {% if forloop.index == 1 %}
+                            <svg width="42" height="45" viewBox="0 0 42 45" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="20.96" cy="23.8961" r="20.3651" fill="#49BFCD"/>
+                            <path d="M18.5156 10.7996H23.1788V33.8156H17.5164V18.2606C16.2174 19.593 14.2855 19.593 12.6534 19.593V15.596C17.0168 15.596 18.5156 13.2977 18.5156 10.7996ZM29.2159 34.1153C27.6171 34.1153 26.3847 33.0162 26.3847 31.2841C26.3847 29.5854 27.6171 28.4529 29.2159 28.4529C30.7814 28.4529 32.0471 29.5854 32.0471 31.2841C32.0471 33.0162 30.7814 34.1153 29.2159 34.1153Z" fill="white"/>
+                            </svg>
+                            {% elsif forloop.index == 2 %}
+                              <svg width="42" height="45" viewBox="0 0 42 45" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <circle cx="21.1848" cy="24.0047" r="20.3651" fill="#49BFCD"/>
+                              <path d="M15.3927 19.3021H10.0634C10.0634 13.9062 12.9279 10.3756 19.1565 10.3756C24.1194 10.3756 27.4503 12.9736 27.4503 17.3703C27.4503 23.4324 20.6554 26.3635 17.691 29.2946V29.3612H27.4503V33.9244H9.7303C9.7303 30.094 11.7288 27.7291 13.7606 26.0304C17.8908 22.5997 21.7879 20.801 21.7879 17.77C21.7879 16.0046 20.7886 14.9388 18.99 14.9388C16.8249 14.9388 15.3927 16.1379 15.3927 19.3021ZM32.2485 34.2242C30.6497 34.2242 29.4173 33.125 29.4173 31.393C29.4173 29.6943 30.6497 28.5618 32.2485 28.5618C33.8139 28.5618 35.0796 29.6943 35.0796 31.393C35.0796 33.125 33.8139 34.2242 32.2485 34.2242Z" fill="white"/>
+                              </svg>
+                              {% elsif forloop.index == 3 %}
+                              <svg width="41" height="45" viewBox="0 0 41 45" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <circle cx="20.5114" cy="24.0047" r="20.3651" fill="#49BFCD"/>
+                              <path d="M14.5096 17.9698H9.18029C9.18029 13.5731 12.4445 10.3756 18.34 10.3756C22.6368 10.3756 26.5672 12.6405 26.5672 16.7041C26.5672 19.2022 25.1016 20.7677 23.2363 21.7336V21.8003C26.0675 22.6996 27.2333 24.6315 27.2333 27.4627C27.2333 31.9926 23.5361 34.4574 18.44 34.4574C11.9449 34.4574 8.51413 31.3264 8.51413 25.7972H13.8434C13.8434 28.4619 15.0758 29.8941 18.0403 29.8941C20.4385 29.8941 21.5709 28.8616 21.5709 27.1296C21.5709 24.8979 20.0055 24.0652 17.3408 24.0652H16.175V20.1682H17.2076C19.6724 20.1682 20.9048 19.3688 20.9048 17.6367C20.9048 15.6716 19.7723 14.9388 17.907 14.9388C16.1417 14.9388 14.5096 15.7715 14.5096 17.9698ZM31.8517 34.2242C30.2529 34.2242 29.0205 33.125 29.0205 31.393C29.0205 29.6943 30.2529 28.5618 31.8517 28.5618C33.4172 28.5618 34.6829 29.6943 34.6829 31.393C34.6829 33.125 33.4172 34.2242 31.8517 34.2242Z" fill="white"/>
+                              </svg>
+                              {% else %}
+                              <svg width="42" height="45" viewBox="0 0 42 45" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <circle cx="20.8381" cy="24.0047" r="20.3651" fill="#49BFCD"/>
+                              <path d="M25.239 33.9244H19.5766V29.0614H9.15115V23.499L19.5766 10.9085H25.239V24.4982H28.6364V29.0614H25.239V33.9244ZM19.5766 17.0705L13.3147 24.4982H19.5766V17.0705ZM33.1013 34.2242C31.5025 34.2242 30.2701 33.125 30.2701 31.393C30.2701 29.6943 31.5025 28.5618 33.1013 28.5618C34.6668 28.5618 35.9325 29.6943 35.9325 31.393C35.9325 33.125 34.6668 34.2242 33.1013 34.2242Z" fill="white"/>
+                              </svg>                              
+                          {% endif %}
+                        </span>
+                        <div class="image-wrap">
+                        {% if block.settings.image %}
+                            {{ block.settings.image |  image_url: width: auto |  image_tag  }}
+                        {% endif %}
+                        </div>
+                        <div class="reason-title">
+                            <h3>{{ block.settings.title }} <span>{{ block.settings.title2 }}</span></h3>
+                        </div>
+                        <div class="reason-info">
+                            <p>{{ block.settings.text }}</p>
+                        </div>
+                    </div>
+               </div>
+              {%- endfor -%}
+              {% if carousel_enabled %}
+                  </div>
+                  </slideshows-component>
+              {% endif %}
+        </div>
+    </div>
+</div>
+</div>
+{%- if request.design_mode -%}
+  <script src="{{ 'slideshow.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Landing Reason",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "range",
+      "id": "columns_extra_large",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 3,
+      "label": "Number of columns on Big"
+    },
+    {
+      "type": "range",
+      "id": "columns_large",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 3,
+      "label": "Number of columns on Large"
+    },
+    {
+      "type": "range",
+      "id": "columns_madium",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3,
+      "label": "Number of columns on Madium"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Layout"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "default": "1",
+      "label": "Number of columns on Small",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 Columns"
+        },
+        {
+          "value": "2",
+          "label": "2 Columns"
+        },
+        {
+          "value": "3",
+          "label": "3 Columns"
+        },
+        {
+          "value": "4",
+          "label": "4 Columns"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "center_enabled",
+      "label": "Center Moode Enable",
+      "default": false,
+      "info": "It will be Work on mobile slider where column 1"
+    },
+    {
+      "type": "range",
+      "id": "center_mode_padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 30,
+      "label": "Center Mode Padding"
+    },
+    {
+      "type": "header",
+      "content": "Carousel Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "carousel_enabled",
+      "label": "Carousel Enable",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "arrow_enabled",
+      "label": "Enable Arrow",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "arrow_disabled",
+      "label": "Arrow Disabled In Mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "dot_enabled",
+      "label": "Dot Enable",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay_enabled",
+      "label": "Enable Autoplay",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "autoplay_timeout",
+      "label": "Change Slides Every",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "default": 7,
+      "unit": "s"
+    },
+    {
+        "type": "image_picker",
+        "id": "shape",
+        "label": "Shape"
+    }
+  ],
+  "blocks": [
+    {
+        "type": "reason",
+        "name": "Reason",
+        "settings": [ 
+            {
+                "type": "text",
+                "id": "title",
+                "label": "Title"
+            },
+            {
+                "type": "text",
+                "id": "title2",
+                "label": "Title 2"
+            },
+            {
+                "type": "textarea",
+                "id": "text",
+                "label": "Text"
+            },
+            {
+                "type": "image_picker",
+                "id": "image",
+                "label": "Image"
+            }
+        ]
+    }
+],
+  "presets": [
+    {
+      "name": "Landing Reason"
+    }
+  ]
+}
+{% endschema %}
